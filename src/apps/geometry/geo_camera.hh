@@ -1,5 +1,7 @@
 #pragma once
 
+#include "lib/print.hh"
+
 #include "math/vecmat.hh"
 #include "math/const.hh"
 #include "math/transform.hh"
@@ -18,9 +20,9 @@ struct OrbitalContext
     // float theta =  0.0f; // x-y plane
     // float phi   =  PIHf; // z-axis
 
-    float rho   =  8.0f; // Radius
-    float theta =  4.5f; // x-y plane
-    float phi   =  1.0f; // z-axis
+    float rho   =  10.0f; // Radius
+    float theta =  0.0f; // x-y plane
+    float phi   =  PIHf; // z-axis
     // float rho   =  3.0f; // Radius
     // float theta =  -PIHf; // x-y plane
     // float phi   =  0.0f; // z-axis
@@ -54,6 +56,7 @@ struct GeoCamera
     f3 position {0.0f, 0.0f, 0.0f}; 
     // Quarternion rotation {1.0f, 0.0f, 0.0f, 0.0f};
     OrbitalContext orbital_context;
+    // float adjusted_phi = 0.0f;
 
     m4f4 view;
 
@@ -124,7 +127,7 @@ struct GeoCamera
         // position_matrix.x.w = -position.x;
         // position_matrix.y.w = -position.y;
         // position_matrix.z.w = -position.z;
-        m4f4 translation_matrix = m4f4::translation(-position);
+        // m4f4 translation_matrix = m4f4::translation(-position);
 
         // m4f4 rotation_matrix;
         
@@ -152,6 +155,8 @@ struct GeoCamera
             m4f4 rotation_matrix    =  align_x_rot * rotation.inverse().matrix();
         }
 
+        if(false)
+        {
         f3_sphere spherical = Spherical::from_cart(position);
         orbital_context.set_rho(      spherical.get_rho()     );
         orbital_context.set_theta(    spherical.get_theta()   );
@@ -160,16 +165,40 @@ struct GeoCamera
         float theta = spherical.get_theta();
         float phi = spherical.get_phi();
         // orbital_context
+        }
 
-        // m4f4::
-        m4f4 align_x_rot = m4f4::rotation_x(0.4f) * m4f4::rotation_z(-PIHf);;
-        // m4f4 align_x_rot = m4f4::rotation_z(-PIHf);
-        // m4f4 align_x_rot = m4f4::rotation_z(-PIHf);
-        // rotation_matrix
+        m4f4 align_x_rot;
+        align_x_rot = m4f4::rotation_x(PIHf) * m4f4::rotation_z(-PIHf);
+        // align_x_rot = m4f4::rotation_x(-PIHf) * m4f4::rotation_z(-PIHf);
+        // align_x_rot = m4f4::rotation_x(-PIHf) * m4f4::rotation_z(-PIHf);
+        // align_x_rot = m4f4::rotation_y(0.2f) * m4f4::rotation_z(-PIHf);
+        // align_x_rot = m4f4::rotation_z(-PIHf);
 
-        view = translation_matrix;
+        position = Spherical::to_cart(f3{orbital_context.rho, orbital_context.theta, orbital_context.phi});
+        // position.z = 0.0f;
+        // set_pos(cart_coords);
+        // position = cart_coords;
+        m4f4 translation_matrix = m4f4::translation(-position);
+
+        // position.print("Camera position: ");
+
+        // m4f4 align_negative_x_axis = m4f4::rotation_z(-PIHf) * m4f4::rotation_z(-PIHf);
+
+        m4f4 theta_matrix = m4f4::rotation_z(orbital_context.theta);
+        
+        float adjusted_phi = orbital_context.phi - PIHf;
+        // m4f4 phi_matrix = m4f4::rotation_x(orbital_context.phi);
+        m4f4 phi_matrix = m4f4::rotation_y(-adjusted_phi);
+        // m4f4 rotation_matrix = phi_matrix * theta_matrix;
+        m4f4 rotation_matrix = phi_matrix * theta_matrix;
+        // Print::ln(Str::FL(orbital_context.theta, 3, Str::FloatRep::Fixed));
+
+        // view = translation_matrix;
+        view =  align_x_rot * rotation_matrix * translation_matrix;
+        // view =  align_x_rot * translation_matrix;
+        // view =  rotation_matrix * translation_matrix;
+        // view = rotation_matrix * translation_matrix * align_negative_x_axis;
         // view = align_x_rot * translation_matrix;
-        // view = position_matrix * rotation_matrix;
 
         return view;
     }

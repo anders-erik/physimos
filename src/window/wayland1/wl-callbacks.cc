@@ -649,22 +649,27 @@ pointer_button(void *data,
 
     if(btn_action == "release")
     {
-        if(mouse_click.button = MouseClick::Primary)
+        if(mouse_click.button == MouseClick::Primary)
             wayland->input.mouse_button_state.primary_down = false;
-        if(mouse_click.button = MouseClick::Secondary)
+        if(mouse_click.button == MouseClick::Secondary)
             wayland->input.mouse_button_state.secondary_down = false;
-        if(mouse_click.button = MouseClick::Tertiary)
+        if(mouse_click.button == MouseClick::Tertiary)
             wayland->input.mouse_button_state.tertiary_down = false;
     }
     else // hold
     {
-        if(mouse_click.button = MouseClick::Primary)
+        if(mouse_click.button == MouseClick::Primary)
             wayland->input.mouse_button_state.primary_down = true;
-        if(mouse_click.button = MouseClick::Secondary)
+        if(mouse_click.button == MouseClick::Secondary)
             wayland->input.mouse_button_state.secondary_down = true;
-        if(mouse_click.button = MouseClick::Tertiary)
+        if(mouse_click.button == MouseClick::Tertiary)
             wayland->input.mouse_button_state.tertiary_down = true;
     }
+
+    // if(wayland->input.mouse_button_state.tertiary_down)
+    //     Print::ln("Tertiary down");
+    // else
+    //     Print::ln("Tertiary up");
 
     if(wayland->input.target == WL_Input::Window)
     {

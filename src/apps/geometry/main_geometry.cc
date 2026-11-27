@@ -110,14 +110,16 @@ int main()
                 // opengl_triangle.view_matrix.value.print();
                 if(user_input.event_data.scroll_input.scroll_direction == ScrollDirection::Up)
                 {
-                    f3 forward = geometry.camera.get_forward();
-                    geometry.camera.move( forward );
+                    geometry.camera.orbital_context.rho_scale(0.8f);
+                    // f3 forward = geometry.camera.get_forward();
+                    // geometry.camera.move( forward );
                     // geometry.camera.move(f3::X() * 0.1f);
                     // opengl_triangle.view_matrix.value * 0.9f;
                 }
                 if(user_input.event_data.scroll_input.scroll_direction == ScrollDirection::Down)
                 {
-                    geometry.camera.move( -geometry.camera.get_forward() );
+                    // geometry.camera.move( -geometry.camera.get_forward() );
+                    geometry.camera.orbital_context.rho_scale(1.2);
                     // geometry.camera.move(f3::X() * -0.1f);
                     // opengl_triangle.view_matrix.value * 1.1f;
                 }
@@ -131,6 +133,15 @@ int main()
                 if(user_input.mouse_button_state.tertiary_down)
                 {
                     d2 move_delta = user_input.event_data.move.delta();
+                    if(move_delta.x > 0.0f)
+                        geometry.camera.orbital_context.theta_add(0.01f);
+                    else if(move_delta.x < 0.0f)
+                        geometry.camera.orbital_context.theta_add(-0.01f);
+                    if(move_delta.y > 0.0f)
+                        geometry.camera.orbital_context.phi_add(-0.01f);
+                        // geometry.camera.adjusted_phi += 0.01f;
+                    else if(move_delta.y < 0.0f)
+                        geometry.camera.orbital_context.phi_add(0.01f);
                     
                 }
             }

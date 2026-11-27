@@ -82,9 +82,10 @@ struct Geometry
     void init(int width, int height)
     {
         camera.init(width, height);
-        camera.set_pos({0.0f, 0.0f, 10.0f});
+        // camera.set_pos({0.0f, 0.0f, 10.0f});
         
-        mesh = Mesh::create_rectangle();
+        // mesh = Mesh::create_rectangle();
+        mesh = Mesh::create_cube();
         triangle_buffer.init(mesh);
 
 

@@ -197,7 +197,9 @@ struct Buffer
         // glDrawArrays(GL_TRIANGLES, 0, 6);
         // glDrawArrays(GL_LINES, 0, 6);
         // glDrawElements(GL_TRIANGLES, 2, GL_UNSIGNED_INT, (const void *)0);
-        glDrawElements( GL_TRIANGLES, 6, GL_UNSIGNED_INT, (const void *)0);
+        // glDrawElements( GL_TRIANGLES, 6, GL_UNSIGNED_INT, (const void *)0);
+        // glDrawElements( GL_TRIANGLES, 12, GL_UNSIGNED_INT, (const void *)0);
+        glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_INT, (const void *)0);
     }
 
     void destroy()

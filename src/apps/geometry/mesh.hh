@@ -42,6 +42,63 @@ struct Mesh
 
         return mesh;
     }
+
+    static Mesh create_cube()
+    {
+        Mesh mesh;
+
+        mesh.verts.set({}, 8);
+        // negative z
+        mesh.verts[0] = { 1.0f,  1.0f, -1.0f};
+        mesh.verts[1] = {-1.0f,  1.0f, -1.0f};
+        mesh.verts[2] = {-1.0f, -1.0f, -1.0f};
+        mesh.verts[3] = { 1.0f, -1.0f, -1.0f};
+        // positive z
+        mesh.verts[4] = { 1.0f,  1.0f,  1.0f};
+        mesh.verts[5] = {-1.0f,  1.0f,  1.0f};
+        mesh.verts[6] = {-1.0f, -1.0f,  1.0f};
+        mesh.verts[7] = { 1.0f, -1.0f,  1.0f};
+
+        mesh.faces.set({}, 12);
+        // z-negative
+        mesh.faces[0]  =    {0, 1, 2};
+        mesh.faces[1]  =    {2, 3, 0};
+        // z-positive
+        mesh.faces[2]  =    {4, 5, 6};
+        mesh.faces[3]  =    {6, 7, 4};
+        // x positive
+        mesh.faces[4]  =    {0, 3, 7};
+        mesh.faces[5]  =    {0, 7, 4};
+        // y positive
+        mesh.faces[6]  =    {1, 0, 4};
+        mesh.faces[7]  =    {1, 4, 5};
+        // x negative
+        mesh.faces[8]  =    {2, 1, 5};
+        mesh.faces[9]  =    {2, 5, 6};
+        // y negative
+        mesh.faces[10] =    {3, 2, 6};
+        mesh.faces[11] =    {3, 6, 7};
+
+
+        mesh.edges.set({}, 12);
+        // z negative
+        mesh.edges[0]   = {0, 1};
+        mesh.edges[1]   = {1, 2};
+        mesh.edges[2]   = {2, 3};
+        mesh.edges[3]   = {3, 0};
+        // z positive
+        mesh.edges[4]   = {4, 5};
+        mesh.edges[5]   = {5, 6};
+        mesh.edges[6]   = {6, 7};
+        mesh.edges[7]   = {7, 4};
+        // z plane connections
+        mesh.edges[8]   = {0, 4};
+        mesh.edges[9]   = {1, 5};
+        mesh.edges[11]  = {2, 6};
+        mesh.edges[10]  = {3, 7};
+
+        return mesh;
+    }
 };
 
 
