@@ -103,6 +103,9 @@ int main()
         for(uint i = 0; i < user_inputs.count(); i++)
         {
             UserInput user_input = user_inputs[i];
+
+            // user_input.key_modifiers.print();
+
             if(user_input.is_scroll_input())
             {
 
@@ -154,18 +157,18 @@ int main()
 
                     
 
-                    if(key == Keys::W)
-                        geometry.camera.move(-f3::Z());
-                    if(key == Keys::S)
-                        geometry.camera.move(f3::Z());
-                    if(key == Keys::A)
-                        geometry.camera.move(-f3::X());
-                    if(key == Keys::D)
-                        geometry.camera.move(f3::X());
-                    if(key == Keys::Q)
-                        geometry.camera.move(-f3::Y());
-                    if(key == Keys::E)
-                        geometry.camera.move(f3::Y());
+                    // if(key == Keys::W)
+                    //     geometry.camera.move(-f3::Z());
+                    // if(key == Keys::S)
+                    //     geometry.camera.move(f3::Z());
+                    // if(key == Keys::A)
+                    //     geometry.camera.move(-f3::X());
+                    // if(key == Keys::D)
+                    //     geometry.camera.move(f3::X());
+                    // if(key == Keys::Q)
+                    //     geometry.camera.move(-f3::Y());
+                    // if(key == Keys::E)
+                    //     geometry.camera.move(f3::Y());
                 }
             }
         }

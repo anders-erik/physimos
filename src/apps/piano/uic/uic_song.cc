@@ -1,5 +1,5 @@
 #include "uic_song.hh"
-#include "io/input/user_input.hh"
+#include "io/hid/user_input.hh"
 #include "piano_app.hh"
 
 // void beat_count_label_scroll(PIANO_UI_CALLBACK_PARAMETERS)

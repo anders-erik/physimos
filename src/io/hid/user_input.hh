@@ -35,10 +35,6 @@ union UserInputData
     UserInputData(ScrollInput _scroll_input) : scroll_input {_scroll_input} {}
 };
 
-struct UserInputState
-{
-    bool scroll_btn_down = false;
-};
 
 
 struct MouseButtonState
@@ -51,9 +47,12 @@ struct MouseButtonState
 
 struct UserInput
 {
+    // What happened
     UserInputType event_type;
     UserInputData event_data;
-    KeyModifiers key_modifiers;
+
+    // What was the state when the event happened
+    KeyModifierState key_modifiers;
     MouseButtonState mouse_button_state;
     
 
@@ -62,7 +61,7 @@ struct UserInput
         :   event_type {_event_type},
             event_data {_event_data}
     {}
-    UserInput(UserInputType _event_type, UserInputData _event_data, KeyModifiers _key_modifiers) 
+    UserInput(UserInputType _event_type, UserInputData _event_data, KeyModifierState _key_modifiers) 
         :   event_type {_event_type},
             event_data {_event_data},
             key_modifiers {_key_modifiers}

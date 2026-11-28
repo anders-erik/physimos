@@ -14,7 +14,7 @@
 
 #include "window/wayland1/wayland.hh"
 
-#include "io/input/user_input.hh"
+#include "io/hid/user_input.hh"
 #include "ui/ui4/ui.hh"
 #include "rend/sw/swrend.hh"
 #include "lib/pixel_buffer.hh"

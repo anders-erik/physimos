@@ -7,7 +7,7 @@
 
 #include "math/vecmat.hh"
 
-#include "io/input/user_input.hh"
+#include "io/hid/user_input.hh"
 
 #include "ui_node.hh"
 #include "ui_event.hh"

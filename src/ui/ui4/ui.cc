@@ -8,7 +8,7 @@
 
 #include "math/vecmat.hh"
 
-#include "io/input/user_input.hh"
+#include "io/hid/user_input.hh"
 #include "io/bmp2/BMP.hh"
 
 #include "ui_box.hh"

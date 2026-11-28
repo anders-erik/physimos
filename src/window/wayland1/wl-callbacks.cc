@@ -364,20 +364,36 @@ void keyboard_modifiers(
 
     // printf("serial: %d, \n  mods_depressed: %d, \n  mods_latched: %d, \n  mods_locked: %d, \n  group: %d, \n", serial, mods_depressed, mods_latched, mods_locked, group);
 
+    // if(mods_depressed_u8 & 0x1)
+    //     wayland->input.key_modifiers.shift = true;
+    // else
+    //     wayland->input.key_modifiers.shift = false;
+    
+    // if(mods_depressed_u8 & 0x4)
+    //     wayland->input.key_modifiers.control = true;
+    // else
+    //     wayland->input.key_modifiers.control = false;
+    
+    // if(mods_depressed_u8 & 0x8)
+    //     wayland->input.key_modifiers.alt = true;
+    // else
+    //     wayland->input.key_modifiers.alt = false;
+
+    
     if(mods_depressed_u8 & 0x1)
-        wayland->input.key_modifiers.shift = true;
+        wayland->input.key_modifiers.press(HID_SHIFT);
     else
-        wayland->input.key_modifiers.shift = false;
+        wayland->input.key_modifiers.release(HID_SHIFT);
     
     if(mods_depressed_u8 & 0x4)
-        wayland->input.key_modifiers.control = true;
+        wayland->input.key_modifiers.press(HID_CTRL);
     else
-        wayland->input.key_modifiers.control = false;
+        wayland->input.key_modifiers.release(HID_CTRL);
     
     if(mods_depressed_u8 & 0x8)
-        wayland->input.key_modifiers.alt = true;
+        wayland->input.key_modifiers.press(HID_ALT);
     else
-        wayland->input.key_modifiers.alt = false;
+        wayland->input.key_modifiers.release(HID_ALT);
     
 
     // state->input.key_modifiers.print();

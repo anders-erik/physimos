@@ -3,7 +3,7 @@
 
 #include "lib/print.hh"
 
-#include "io/input/input_utils.hh"
+#include "io/hid/input_utils.hh"
 
 #include "ui/ui4/ui.hh"
 #include "apps/piano/piano_app.hh"

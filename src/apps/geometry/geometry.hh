@@ -130,17 +130,13 @@ struct Geometry
         // view_matrix.value = m4f4::lerp(start_mat, camera.view, lerp_value);
 
 
-        m4f4 _view_matrix = camera.view;
-        m4f4 _projection_matrix = camera.projection.matrix();
-
-        camera.reload_matrixes();
-        set_view_matrix(camera.view);
+        set_view_matrix(camera.get_view_matrix());
         set_projection_matrix(camera.projection.matrix());
-        
+
         // glUniformMatrix4fv(view_matrix.location, 1, GL_TRUE, view_matrix.value.ptr());
         // glUniformMatrix4fv(projection_matrix.location, 1, GL_TRUE, projection_matrix.value.ptr());
         // view_matrix.value.print();
-        
+    
         // BACKGROUND
         background_color = 0.5f * sin(_time_s);
         glClearColor(background_color, background_color, background_color, 1.0f);

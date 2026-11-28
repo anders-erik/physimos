@@ -5,7 +5,7 @@
 #include "lib/llist.hh"
 #include "lib/pixel_buffer.hh"
 
-#include "io/input/user_input.hh"
+#include "io/hid/user_input.hh"
 
 #include "wl-defs.hh"
 #include "wl-callbacks.hh"
@@ -296,7 +296,7 @@ struct WL_Input
 
     Arr<UserInput> content_events;
 
-    KeyModifiers key_modifiers;
+    KeyModifierState key_modifiers;
     // UserInputState state;
     MouseButtonState mouse_button_state;
 

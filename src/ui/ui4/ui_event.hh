@@ -1,7 +1,7 @@
 
 #pragma once
 
-#include "io/input/user_input.hh"
+#include "io/hid/user_input.hh"
 
 struct UIEventReturn
 {
@@ -76,11 +76,11 @@ struct UIEvent
         }
 
         KeyMods() = default;
-        KeyMods(KeyModifiers _key_modifers)
+        KeyMods(KeyModifierState _key_modifer_state)
         {
-            ctrl = _key_modifers.control;
-            shift = _key_modifers.shift;
-            alt = _key_modifers.alt;
+            ctrl = _key_modifer_state.is(HID_CTRL);
+            shift = _key_modifer_state.is(HID_SHIFT);
+            alt = _key_modifer_state.is(HID_ALT);
         }
         
     } key_mods;

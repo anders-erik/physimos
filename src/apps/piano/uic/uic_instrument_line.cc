@@ -1,7 +1,7 @@
 #include <cmath>
 
 #include "uic_instrument_line.hh"
-#include "io/input/user_input.hh"
+#include "io/hid/user_input.hh"
 #include "piano_app.hh"
 
 // Provides UIC context for components until I've figured out a better solution
