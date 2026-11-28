@@ -14,7 +14,7 @@
 
 #include "window/wayland1/wayland.hh"
 
-#include "io/hid/user_input.hh"
+#include "io/hid/input.hh"
 #include "ui/ui4/ui.hh"
 #include "rend/sw/swrend.hh"
 #include "lib/pixel_buffer.hh"
@@ -79,7 +79,7 @@ struct PianoApp
                 piano_ui.new_frame_buffer(wayland.get_content_buffer());
             }
 
-            Arr<UserInput> events = wayland.get_new_input_events();
+            Arr<HID::Input> events = wayland.get_new_input_events();
 
             for(uint i = 0; i < events.count(); i++)
             {

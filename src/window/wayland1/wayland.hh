@@ -49,7 +49,7 @@ public:
     void connect_compositor();
     void init(WaylandConfig config);
     void run(); // transfer process execution into wayland object
-    Arr<UserInput> get_new_input_events(); // returns a copy all buffered events and clears the wayland buffer    
+    Arr<HID::Input> get_new_input_events(); // returns a copy all buffered events and clears the wayland buffer    
     void close();
     void destroy(); // destroy framebuffer & disconnect from compositor
     

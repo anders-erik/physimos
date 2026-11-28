@@ -15,20 +15,20 @@
 
 void phyano_keypress_callback(PIANO_UI_CALLBACK_PARAMETERS)
 {
-    if(user_input.is_key_input() && user_input.event_data.key_input.action == KeyButtonAction::Press)
+    if(user_input.is_key_input() && user_input.data.key_input.action == HID::KeyButtonAction::Press)
     {
         NoteName note_name; 
 
-        switch (user_input.event_data.key_input.key)
+        switch (user_input.data.key_input.key)
         {
-            case Keys::A:   note_name = NoteName::C4;   break;
-            case Keys::S:   note_name = NoteName::D4;   break;
-            case Keys::D:   note_name = NoteName::E4;   break;
-            case Keys::F:   note_name = NoteName::F4;   break;
-            case Keys::G:   note_name = NoteName::G4;   break;
-            case Keys::H:   note_name = NoteName::A4;   break;
-            case Keys::J:   note_name = NoteName::B4;   break;
-            case Keys::K:   note_name = NoteName::C5;   break;
+            case HID::Keys::A:   note_name = NoteName::C4;   break;
+            case HID::Keys::S:   note_name = NoteName::D4;   break;
+            case HID::Keys::D:   note_name = NoteName::E4;   break;
+            case HID::Keys::F:   note_name = NoteName::F4;   break;
+            case HID::Keys::G:   note_name = NoteName::G4;   break;
+            case HID::Keys::H:   note_name = NoteName::A4;   break;
+            case HID::Keys::J:   note_name = NoteName::B4;   break;
+            case HID::Keys::K:   note_name = NoteName::C5;   break;
             
             default:        return;                     break;
         }
@@ -92,22 +92,22 @@ UIEventReturn editable_string_callback(UI_CALLBACK_PARAMS(PianoApp))
     {
     case UIEvent::key_press:
         {
-            Keys key = ui_event.value.key_press.key;
+            HID::Keys key = ui_event.user_input.data.key_input.key;
 
-            switch (ui_event.value.key_press.key)
+            switch (key)
             {
                 // case Keys::A:
                 //     node->set_str(node->str + Str{"a"});
                 //     break;
                 
-                case Keys::Backspace:
+                case HID::Keys::Backspace:
                     node->set_str(node->str.pop_back());
                     break;
                 
             
                 default:
                     // node->set_str(node->str + user_input.event_data.key_press.to_str());
-                    node->set_str(node->str + InputUtils::key_to_str(key));
+                    node->set_str(node->str + HID::InputUtils::key_to_str(key));
                     break;
             }
         }

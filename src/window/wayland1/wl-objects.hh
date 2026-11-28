@@ -5,7 +5,7 @@
 #include "lib/llist.hh"
 #include "lib/pixel_buffer.hh"
 
-#include "io/hid/user_input.hh"
+#include "io/hid/input.hh"
 
 #include "wl-defs.hh"
 #include "wl-callbacks.hh"
@@ -294,11 +294,11 @@ struct WL_Input
     // struct wl_surface *cursor_surface;
     // struct wl_cursor_image *cursor_image;
 
-    Arr<UserInput> content_events;
+    Arr<HID::Input> content_events;
 
     HID::ModKeys key_modifiers;
     // UserInputState state;
-    MouseButtonState mouse_button_state;
+    HID::MouseButtonState mouse_button_state;
 
     // Pointer state
     d2 pointer_pos_window_raw = {0.0, 0.0};

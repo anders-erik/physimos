@@ -4,7 +4,8 @@
 
 #include "math/vecmat.hh"
 
-
+namespace HID
+{
 
 enum class MouseButtonAction
 {
@@ -39,3 +40,4 @@ struct MouseClick
 };
 
 
+};

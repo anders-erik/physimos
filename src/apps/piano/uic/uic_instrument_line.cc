@@ -1,7 +1,7 @@
 #include <cmath>
 
 #include "uic_instrument_line.hh"
-#include "io/hid/user_input.hh"
+#include "io/hid/input.hh"
 #include "piano_app.hh"
 
 // Provides UIC context for components until I've figured out a better solution
@@ -18,16 +18,18 @@ UIEventReturn uic_instrument_line_root_callback(UI_CALLBACK_PARAMS(PianoApp))
         {
             UIC_Song uic_song = data->piano_ui.uic_song;
 
-            if(ui_event.key_mods.is_none())
+            if(ui_event.user_input.key_modifiers.is(HID::NONE))
             {
-                if(ui_event.value.scroll.is_up())
+                // if(ui_event.value.scroll.is_up())
+                if(ui_event.user_input.is_scroll_up())
                 {
                     AudioSamplingConfig current_sampling_config = data->song.sampling_config;
                     AudioSamplingConfig new_sampling_config {AudioSamplingConfig::RATE_DURATION, 44100, current_sampling_config.duration_us + 100000};
                     uic_song.song->set_sampling_config(new_sampling_config);
                     uic_song.song_length_label->set_str(Str::UI(new_sampling_config.duration_us));
                 }
-                else if(ui_event.value.scroll.is_down())
+                // else if(ui_event.value.scroll.is_down())
+                if(ui_event.user_input.is_scroll_down())
                 {
                     AudioSamplingConfig current_sampling_config = data->song.sampling_config;
                     AudioSamplingConfig new_sampling_config {AudioSamplingConfig::RATE_DURATION, 44100, current_sampling_config.duration_us - 100000};
@@ -35,9 +37,10 @@ UIEventReturn uic_instrument_line_root_callback(UI_CALLBACK_PARAMS(PianoApp))
                     uic_song.song_length_label->set_str(Str::UI(new_sampling_config.duration_us));
                 }
             }
-            else if(ui_event.key_mods.shift)
+            else if(ui_event.user_input.key_modifiers.is(HID::Shift))
             {
-                if(ui_event.value.scroll.is_up())
+                // if(ui_event.value.scroll.is_up())
+                if(ui_event.user_input.data.scroll_input.scroll_direction == HID::ScrollDirection::Up)
                     ++uic_instrument_line_ptr->start_jiffy_index;
                 else
                     --uic_instrument_line_ptr->start_jiffy_index;
@@ -103,7 +106,9 @@ UIEventReturn line_note_callback_2(UI_CALLBACK_PARAMS(PianoApp))
             {
 
                 Print::ln("mouse movement with grab active");
-                d2 move_delta = {ui_event.value.mouse_move.dx, ui_event.value.mouse_move.dy};
+                // d2 move_delta = {ui_event.value.mouse_move.dx, ui_event.value.mouse_move.dy};
+                d2 move_pos = ui_event.user_input.data.move.new_pos;
+                d2 move_delta = ui_event.user_input.data.move.delta();
                 
                 
 
@@ -112,7 +117,7 @@ UIEventReturn line_note_callback_2(UI_CALLBACK_PARAMS(PianoApp))
                 f64 x_max = node->parent->box.pos.x + node->parent->box.size.x ;
 
                 // f64 mouse_location_line_x = (ui_event.value.mouse_move.x - x_min) - node->box.size.x * 0.5;
-                f64 mouse_location_line_x = (ui_event.value.mouse_move.x - x_min);
+                f64 mouse_location_line_x = (move_pos.x - x_min);
 
                 Print::buf("mouse line location x: ");
                 Print::buf(Str::SI(mouse_location_line_x));
@@ -163,7 +168,7 @@ UIEventReturn line_note_callback_2(UI_CALLBACK_PARAMS(PianoApp))
                     f64 pixels_per_ms = (x_max - x_min) / song_length_ms;
                     f64 pixels_per_sixteenth = pixels_per_ms * (f64)ms_per_sixteenth;
 
-                    i32 pixel_x_index = (i32)(ui_event.value.mouse_move.x - x_min);
+                    i32 pixel_x_index = (i32)(move_pos.x - x_min);
                     i32 time_step_x_index = (i32)(pixel_x_index / (i32)pixels_per_sixteenth);
 
                     
@@ -200,7 +205,7 @@ UIEventReturn line_note_callback_2(UI_CALLBACK_PARAMS(PianoApp))
 
                 NoteName previous_note_name = line_note->note.name;
 
-                NoteName new_note_name = uic_instrument_line_ptr->get_note_from_y_pos(ui_event.value.mouse_move.y);
+                NoteName new_note_name = uic_instrument_line_ptr->get_note_from_y_pos(move_pos.y);
 
                 switch (new_note_name)
                 {

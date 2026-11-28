@@ -164,6 +164,14 @@ struct UINode
         visibility.value.color = 0x558855FF;
     }
 
+    // bool has_callback() { return event_callback == nullptr ? false : true;  }
+    UIEventReturn trigger_ui_event(UIEvent ui_event, void* data_ptr)
+    {
+        if(event_callback == nullptr) return {};
+        // return event_callback == nullptr ? false : true; 
+        return event_callback(this, ui_event, data_ptr);
+    }
+
     void set_color(PX32 _color)
     {
         if(type == NodeType::String)

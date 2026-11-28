@@ -13,7 +13,8 @@ UIEventReturn C4_event_callback(PIANO_UI_EVENT_CALLBACK_PARAMETERS)
             if(ui_event.target_is_grabbed)
             {
                 // Print::ln("C4 mouse movement with grab active");
-                d2 move_delta = {ui_event.value.mouse_move.dx, ui_event.value.mouse_move.dy};
+                // d2 move_delta = {ui_event.value.mouse_move.dx, ui_event.value.mouse_move.dy};
+                d2 move_delta = ui_event.user_input.data.move.delta();
                 node->box.pos.x += move_delta.x;
                 node->box.pos.y += move_delta.y;
             }
@@ -244,16 +245,16 @@ UIEventReturn uic_piano_root_callback(UI_CALLBACK_PARAMS(PianoApp))
         {
             NoteName note_name;
 
-            switch (ui_event.value.key_press.key)
+            switch (ui_event.user_input.data.key_input.key)
             {
-                case Keys::A:   note_name = NoteName::C4;   break;
-                case Keys::S:   note_name = NoteName::D4;   break;
-                case Keys::D:   note_name = NoteName::E4;   break;
-                case Keys::F:   note_name = NoteName::F4;   break;
-                case Keys::G:   note_name = NoteName::G4;   break;
-                case Keys::H:   note_name = NoteName::A4;   break;
-                case Keys::J:   note_name = NoteName::B4;   break;
-                case Keys::K:   note_name = NoteName::C5;   break;
+                case HID::Keys::A:   note_name = NoteName::C4;   break;
+                case HID::Keys::S:   note_name = NoteName::D4;   break;
+                case HID::Keys::D:   note_name = NoteName::E4;   break;
+                case HID::Keys::F:   note_name = NoteName::F4;   break;
+                case HID::Keys::G:   note_name = NoteName::G4;   break;
+                case HID::Keys::H:   note_name = NoteName::A4;   break;
+                case HID::Keys::J:   note_name = NoteName::B4;   break;
+                case HID::Keys::K:   note_name = NoteName::C5;   break;
                 
                 default:        return {};                     break;
             }

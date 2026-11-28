@@ -3,7 +3,7 @@
 
 #include "lib/arr.hh"
 
-#include "io/hid/user_input.hh"
+#include "io/hid/input.hh"
 #include "ui/ui4/ui.hh"
 
 #include "rend/sw/swrend.hh"

@@ -67,6 +67,9 @@ int main()
     // mod_keys.release(HID::ModKeys::Alt);
     // mod_keys.print();
 
+    HID::ModifyerKey mod_key;
+    HID::Input user_input;
+
     float current_time_s = 0.0f;
     float previous_time_s = 0.0f;
     float delta_time_s = 0.0f;
@@ -110,10 +113,10 @@ int main()
 
         // geometry.camera.rotate(f3::Z(), 0.01f);
 
-        Arr<UserInput> user_inputs = wayland.get_new_input_events();
+        Arr<HID::Input> user_inputs = wayland.get_new_input_events();
         for(uint i = 0; i < user_inputs.count(); i++)
         {
-            UserInput user_input = user_inputs[i];
+            HID::Input user_input = user_inputs[i];
 
             // user_input.key_modifiers.print();
 
@@ -122,7 +125,7 @@ int main()
 
                 // opengl_triangle.color += 0.1f;
                 // opengl_triangle.view_matrix.value.print();
-                if(user_input.event_data.scroll_input.scroll_direction == ScrollDirection::Up)
+                if(user_input.data.scroll_input.scroll_direction == HID::ScrollDirection::Up)
                 {
                     geometry.camera.orbital_context.rho_scale(0.8f);
                     // f3 forward = geometry.camera.get_forward();
@@ -130,7 +133,7 @@ int main()
                     // geometry.camera.move(f3::X() * 0.1f);
                     // opengl_triangle.view_matrix.value * 0.9f;
                 }
-                if(user_input.event_data.scroll_input.scroll_direction == ScrollDirection::Down)
+                if(user_input.data.scroll_input.scroll_direction == HID::ScrollDirection::Down)
                 {
                     // geometry.camera.move( -geometry.camera.get_forward() );
                     geometry.camera.orbital_context.rho_scale(1.2);
@@ -146,7 +149,7 @@ int main()
             {
                 if(user_input.mouse_button_state.tertiary_down)
                 {
-                    d2 move_delta = user_input.event_data.move.delta();
+                    d2 move_delta = user_input.data.move.delta();
                     if(move_delta.x > 0.0f)
                         geometry.camera.orbital_context.theta_add(0.01f);
                     else if(move_delta.x < 0.0f)
@@ -161,8 +164,8 @@ int main()
             }
             if(user_input.is_key_input())
             {
-                Keys key = user_input.event_data.key_input.key;
-                if(user_input.event_data.key_input.action == KeyButtonAction::Press)
+                HID::Keys key = user_input.data.key_input.key;
+                if(user_input.data.key_input.action == HID::KeyButtonAction::Press)
                 {
                     // Print::buf(user_input.event_data.key_input.to_str());
 

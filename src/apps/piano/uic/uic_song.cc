@@ -1,5 +1,5 @@
 #include "uic_song.hh"
-#include "io/hid/user_input.hh"
+#include "io/hid/input.hh"
 #include "piano_app.hh"
 
 // void beat_count_label_scroll(PIANO_UI_CALLBACK_PARAMETERS)
@@ -121,14 +121,16 @@ UIEventReturn song_length_label_callback(UI_CALLBACK_PARAMS(PianoApp))
     case UIEvent::mouse_scroll:
         {
             Print::ln("Trying to change the song length");
-            if(ui_event.value.scroll.direction == UIScroll::Up)
+            // if(ui_event.value.scroll.direction == UIScroll::Up)
+            if(ui_event.user_input.is_scroll_up())
             {
                 AudioSamplingConfig current_sampling_config = uic_song->song->sampling_config;
                 AudioSamplingConfig new_sampling_config {AudioSamplingConfig::RATE_DURATION, 44100, current_sampling_config.duration_us + 100000};
                 uic_song->song->set_sampling_config(new_sampling_config);
                 uic_song->song_length_label->set_str(Str::UI(new_sampling_config.duration_us));
             }
-            else if(ui_event.value.scroll.direction == UIScroll::Down)
+            // else if(ui_event.value.scroll.direction == UIScroll::Down)
+            else if(ui_event.user_input.is_scroll_down())
             {
                 AudioSamplingConfig current_sampling_config = uic_song->song->sampling_config;
                 AudioSamplingConfig new_sampling_config {AudioSamplingConfig::RATE_DURATION, 44100, current_sampling_config.duration_us - 100000};
@@ -182,9 +184,9 @@ UIEventReturn line_note_callback(PIANO_UI_EVENT_CALLBACK_PARAMETERS)
             {
 
                 Print::ln("mouse movement with grab active");
-                d2 move_delta = {ui_event.value.mouse_move.dx, ui_event.value.mouse_move.dy};
+                // d2 move_delta = {ui_event.value.mouse_move.dx, ui_event.value.mouse_move.dy};
+                d2 move_delta = ui_event.user_input.data.move.delta();
                 node->box.pos.x += move_delta.x;
-                
                 node->box.pos.y += move_delta.y;
             }
         }

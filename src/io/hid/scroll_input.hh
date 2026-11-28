@@ -4,6 +4,9 @@
 #include "lib/str.hh"
 
 
+namespace HID
+{
+
 enum class ScrollDirection
 {
     Up,
@@ -21,4 +24,4 @@ struct ScrollInput
     }
 };
 
-
+};

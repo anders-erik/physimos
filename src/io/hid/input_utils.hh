@@ -5,6 +5,9 @@
 
 #include "key_input.hh"
 
+namespace HID
+{
+
 struct InputUtils
 {
     static Str key_to_str(Keys key)
@@ -48,4 +51,7 @@ struct InputUtils
 
         return str;
     }
+};
+
+
 };

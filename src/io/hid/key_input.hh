@@ -6,6 +6,8 @@
 
 #include "keys.hh"
 
+namespace HID
+{
 
 enum class KeyButtonAction
 {
@@ -64,3 +66,4 @@ struct KeyInput
 };
 
 
+};

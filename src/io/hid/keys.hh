@@ -1,5 +1,7 @@
 #pragma once
 
+namespace HID
+{
 
 enum class Keys
 {
@@ -32,4 +34,6 @@ enum class Keys
 
     Backspace,
     Spacebar,
+};
+
 };

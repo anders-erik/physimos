@@ -5,7 +5,7 @@
 #include "lib/llist.hh"
 #include "lib/pixel_buffer.hh"
 
-#include "io/hid/user_input.hh"
+#include "io/hid/input.hh"
 
 #include "wl-defs.hh"
 #include "wl-callbacks.hh"

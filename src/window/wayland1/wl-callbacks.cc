@@ -290,49 +290,49 @@ void keyboard_key(
 
     // printf("key: %u, state: %u\n", wlkey, state);
 
-    Keys key;
-    KeyButtonAction action = state == 1 ? KeyButtonAction::Press : KeyButtonAction::Release;
+    HID::Keys key;
+    HID::KeyButtonAction action = state == 1 ? HID::KeyButtonAction::Press : HID::KeyButtonAction::Release;
 
     switch (wlkey)
     {
-        case 14: key = Keys::Backspace; break;
+        case 14: key = HID::Keys::Backspace; break;
 
-        case 16: key = Keys::Q; break;
-        case 17: key = Keys::W; break;
-        case 18: key = Keys::E; break;
-        case 19: key = Keys::R; break;
-        case 20: key = Keys::T; break;
-        case 21: key = Keys::Y; break;
-        case 22: key = Keys::U; break;
-        case 23: key = Keys::I; break;
-        case 24: key = Keys::O; break;
-        case 25: key = Keys::P; break;
+        case 16: key = HID::Keys::Q; break;
+        case 17: key = HID::Keys::W; break;
+        case 18: key = HID::Keys::E; break;
+        case 19: key = HID::Keys::R; break;
+        case 20: key = HID::Keys::T; break;
+        case 21: key = HID::Keys::Y; break;
+        case 22: key = HID::Keys::U; break;
+        case 23: key = HID::Keys::I; break;
+        case 24: key = HID::Keys::O; break;
+        case 25: key = HID::Keys::P; break;
 
-        case 30: key = Keys::A; break;
-        case 31: key = Keys::S; break;
-        case 32: key = Keys::D; break;
-        case 33: key = Keys::F; break;
-        case 34: key = Keys::G; break;
-        case 35: key = Keys::H; break;
-        case 36: key = Keys::J; break;
-        case 37: key = Keys::K; break;
-        case 38: key = Keys::L; break;
+        case 30: key = HID::Keys::A; break;
+        case 31: key = HID::Keys::S; break;
+        case 32: key = HID::Keys::D; break;
+        case 33: key = HID::Keys::F; break;
+        case 34: key = HID::Keys::G; break;
+        case 35: key = HID::Keys::H; break;
+        case 36: key = HID::Keys::J; break;
+        case 37: key = HID::Keys::K; break;
+        case 38: key = HID::Keys::L; break;
 
-        case 44: key = Keys::Z; break;
-        case 45: key = Keys::X; break;
-        case 46: key = Keys::C; break;
-        case 47: key = Keys::V; break;
-        case 48: key = Keys::B; break;
-        case 49: key = Keys::N; break;
-        case 50: key = Keys::M; break;
+        case 44: key = HID::Keys::Z; break;
+        case 45: key = HID::Keys::X; break;
+        case 46: key = HID::Keys::C; break;
+        case 47: key = HID::Keys::V; break;
+        case 48: key = HID::Keys::B; break;
+        case 49: key = HID::Keys::N; break;
+        case 50: key = HID::Keys::M; break;
 
-        case 57: key = Keys::Spacebar; break;
+        case 57: key = HID::Keys::Spacebar; break;
     
         default:    break;
     }
 
-    KeyInput key_input = {key, action};
-    UserInput user_input = {    UserInputType::KeyInput, 
+    HID::KeyInput key_input = {key, action};
+    HID::Input user_input = {   HID::UserInputType::KeyInput, 
                                 key_input, 
                                 wayland->input.key_modifiers   };
     wayland->input.content_events.push_back(user_input);
@@ -574,9 +574,9 @@ pointer_motion(void *data,
         wayland->input.pointer_pos_content_sane = {   px,
                                                  - (py - wayland->surfaces.swr.surface.pixel_buffer.h)};
 
-        UserInput pointer_move_ev = { 
-            UserInputType::MouseMove, 
-            MouseMovement{ pos_content_previous_sane, wayland->input.pointer_pos_content_sane },
+        HID::Input pointer_move_ev = { 
+            HID::UserInputType::MouseMove, 
+            HID::MouseMovement{ pos_content_previous_sane, wayland->input.pointer_pos_content_sane },
             wayland->input.key_modifiers
         };
         pointer_move_ev.mouse_button_state = wayland->input.mouse_button_state;
@@ -623,23 +623,23 @@ pointer_button(void *data,
 
     // WEventType event_type = WEventType::MouseClick;
     // WEventButtonAction button_action;
-    MouseClick mouse_click;
+    HID::MouseClick mouse_click;
     
     switch(button)
     {
         case BTN_LEFT:
             btn_name = "BTN_LEFT";
-            mouse_click.button = MouseClick::Primary;
+            mouse_click.button = HID::MouseClick::Primary;
             break;
 
         case BTN_RIGHT:
             btn_name = "BTN_RIGHT";
-            mouse_click.button = MouseClick::Secondary;
+            mouse_click.button = HID::MouseClick::Secondary;
             break;
 
          case BTN_MIDDLE:
             btn_name = "BTN_MIDDLE";
-            mouse_click.button = MouseClick::Tertiary;
+            mouse_click.button = HID::MouseClick::Tertiary;
             break;
 
         default:
@@ -650,12 +650,12 @@ pointer_button(void *data,
     {
         case 0:
             btn_action = "release";
-            mouse_click.action = MouseButtonAction::Release;
+            mouse_click.action = HID::MouseButtonAction::Release;
             break;
 
         case 1:
             btn_action = "press";
-            mouse_click.action = MouseButtonAction::Press;
+            mouse_click.action = HID::MouseButtonAction::Press;
             break;
 
         default:
@@ -665,20 +665,20 @@ pointer_button(void *data,
 
     if(btn_action == "release")
     {
-        if(mouse_click.button == MouseClick::Primary)
+        if(mouse_click.button == HID::MouseClick::Primary)
             wayland->input.mouse_button_state.primary_down = false;
-        if(mouse_click.button == MouseClick::Secondary)
+        if(mouse_click.button == HID::MouseClick::Secondary)
             wayland->input.mouse_button_state.secondary_down = false;
-        if(mouse_click.button == MouseClick::Tertiary)
+        if(mouse_click.button == HID::MouseClick::Tertiary)
             wayland->input.mouse_button_state.tertiary_down = false;
     }
     else // hold
     {
-        if(mouse_click.button == MouseClick::Primary)
+        if(mouse_click.button == HID::MouseClick::Primary)
             wayland->input.mouse_button_state.primary_down = true;
-        if(mouse_click.button == MouseClick::Secondary)
+        if(mouse_click.button == HID::MouseClick::Secondary)
             wayland->input.mouse_button_state.secondary_down = true;
-        if(mouse_click.button == MouseClick::Tertiary)
+        if(mouse_click.button == HID::MouseClick::Tertiary)
             wayland->input.mouse_button_state.tertiary_down = true;
     }
 
@@ -689,7 +689,7 @@ pointer_button(void *data,
 
     if(wayland->input.target == WL_Input::Window)
     {
-        if(mouse_click.action != MouseButtonAction::Press)
+        if(mouse_click.action != HID::MouseButtonAction::Press)
             return;
 
         // Print::ln(Str::FL(wayland->input.pointer_pos_window_raw.y, 2, Str::FloatRep::Fixed));
@@ -786,8 +786,8 @@ pointer_button(void *data,
     else if(wayland->input.target == WL_Input::Content)
     {
 
-        UserInput pointer_click_ev = { 
-            UserInputType::MouseClick, 
+        HID::Input pointer_click_ev = { 
+            HID::UserInputType::MouseClick, 
             mouse_click,
             wayland->input.key_modifiers
         };
@@ -814,18 +814,18 @@ pointer_axis(void *data,
 
     Wayland *wayland = (Wayland*)data;
 
-    ScrollDirection direction;
+    HID::ScrollDirection direction;
 
     if(value > 0)
-        direction = ScrollDirection::Down;
+        direction = HID::ScrollDirection::Down;
     else
-        direction = ScrollDirection::Up;
+        direction = HID::ScrollDirection::Up;
     
     // Print::ln("Axis input");
     // Print::ln(Str::UI(value));
 
-    ScrollInput scroll_input {direction};
-    UserInput user_input = {UserInputType::ScrollInput, scroll_input, wayland->input.key_modifiers};
+    HID::ScrollInput scroll_input {direction};
+    HID::Input user_input = {HID::UserInputType::ScrollInput, scroll_input, wayland->input.key_modifiers};
     wayland->input.content_events.push_back(user_input);
 }
 

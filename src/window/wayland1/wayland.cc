@@ -135,9 +135,9 @@ void Wayland::init(WaylandConfig config)
 }
 
 
-Arr<UserInput> Wayland::get_new_input_events()
+Arr<HID::Input> Wayland::get_new_input_events()
 {
-    Arr<UserInput> events = input.content_events;
+    Arr<HID::Input> events = input.content_events;
     input.content_events.clear();
     return events;
 }

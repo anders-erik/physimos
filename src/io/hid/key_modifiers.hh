@@ -12,23 +12,20 @@ namespace HID
 
 enum Key
 {
+    NONE            = 0x0,
+
+    Shift           = 0x01,
+    Ctrl            = 0x02,
+    Shift_Ctrl      = Shift | Ctrl,
+    Alt             = 0x04,
+    Shift_Alt       = Shift | Alt,
+    Alt_Ctrl        = Alt | Ctrl,
+    Shift_Alt_Ctrl  = Shift | Alt | Ctrl,
 
 };
 
 struct ModKeys : public Bitfield<u8>
 {
-    enum Key
-    {
-        Shift           = 0x01,
-        Ctrl            = 0x02,
-        Alt             = 0x04,
-        Shift_Ctrl      = Shift | Ctrl,
-        Shift_Alt       = Shift | Alt,
-        Alt_Ctrl        = Alt | Ctrl,
-        Shift_Alt_Ctrl  = Shift | Alt | Ctrl,
-    };
-
-
     void print()
     {
         Print::buf("HID::ModKeys = ");
