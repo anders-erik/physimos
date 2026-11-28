@@ -10,6 +10,8 @@
 #include "window/wayland1/wl-defs.hh"
 #include "window/wayland1/wl-callbacks.hh"
 
+#include "ui/ui4/ui.hh"
+
 #include "geo_camera.hh"
 #include "opengl.hh"
 #include "geometry.hh"
@@ -36,6 +38,23 @@ int main()
 
     SWR::Renderer swrenderer;
     Geometry geometry;
+
+    UI4::Root ui4root;
+
+    i2 i2_size = UI4::Size::get(1234.0f);
+    Print::buf(Str::SI(i2_size.x));
+    Print::buf(", ");
+    Print::buf(Str::SI(i2_size.y));
+    Print::buf("\n");
+
+
+    i2_size = UI4::Size::get(1234);
+    Print::buf(Str::SI(i2_size.x));
+    Print::buf(", ");
+    Print::buf(Str::SI(i2_size.y));
+    Print::buf("\n");
+
+
 
     if(wayland.surfaces.render_type == WaylandRenderingType::SWR)
     {

@@ -4,6 +4,7 @@
 #include "lib/bitmap.hh"
 #include "lib/llist.hh"
 #include "lib/arr.hh"
+#include "lib/str.hh"
 
 #include "math/vecmat.hh"
 
@@ -12,68 +13,11 @@
 #include "ui_node.hh"
 #include "ui_event.hh"
 #include "ui_font_bitmap.hh"
+#include "ui_allocator.hh"
 
 
-#define MAX_UI_NODES 100
+
 #define FONT_SIZE_PX 30
-
-
-struct UIAllocator
-{
-    UINode nodes[MAX_UI_NODES];
-    bool occupied_slots[MAX_UI_NODES] {0};
-
-    unsigned long max_node_count = MAX_UI_NODES;
-    unsigned long node_count = 0;
-
-    UIAllocator() {}
-
-    UINode* new_node()
-    {
-        for(uint i = 0; i < MAX_UI_NODES; i++)
-        {
-
-            if(!occupied_slots[i])
-            {
-                occupied_slots[i] = true;
-                node_count++;
-                return (nodes + i);
-            }
-        }
-
-        Print::ln("ERROR: requested new UINode from allocator but there were no available space. ");
-
-        return nullptr;
-    }
-
-    /** Logically clears a slot in the memory, and calls the UINode destructor to clear any held resources. */
-    void delete_node(UINode* _node)
-    {
-        bool node_deletion_confirmed = false;
-
-        for(uint i = 0; i < MAX_UI_NODES; i++)
-        {
-            if(occupied_slots[i])
-            {
-                if(_node == (nodes + i))
-                {
-                    occupied_slots[i] = false;
-                    node_count--;
-                    _node->~UINode();
-                    node_deletion_confirmed = true;
-                    break;
-                }
-            }
-        }
-
-        if(!node_deletion_confirmed)
-            Print::ln("ERROR: requested UINode deletion from allocator failed. Unable to find a matching UINode in memory.");
-
-        return;
-    }
-
-};
-
 
 struct UI
 {
@@ -104,3 +48,113 @@ private:
     UINode* search_tree(UINode* _node);
 };
 
+
+
+
+
+
+template <typename T>
+struct TreeNode
+{
+    T value;
+    TreeNode<T>* parent = nullptr;
+
+    Arr<TreeNode<T>*> nodes;
+
+    bool is_root() { return parent == nullptr ? true : false;   }
+    bool is_leaf() { return nodes.count == 0 ? true : false;    }
+
+};
+
+
+namespace UI4
+{
+
+#define UI4_FONT_HEIGHT 23
+#define UI4_FONT_WIDTH  12
+
+
+
+struct Size
+{
+    static i2 get(Str str)
+    {
+        return i2{UI4_FONT_WIDTH * str.size(), UI4_FONT_HEIGHT};
+    };
+
+
+    static i2 get(float _float)
+    {
+        int decimals = 2;
+        int digits_count = Str::SI(((uint)_float)).size();
+        int size_x = (digits_count + decimals + 1) * UI4_FONT_WIDTH;
+        int size_y = UI4_FONT_HEIGHT;
+        return i2{size_x, size_y};
+    };
+
+
+    static i2 get(i32 _i32)
+    {
+        int digits_count = Str::SI(((uint)_i32)).size();
+        int size_x = (digits_count) * UI4_FONT_WIDTH;
+        int size_y = UI4_FONT_HEIGHT;
+        return i2{size_x, size_y};
+    };
+
+    static i2 get(u32 _u32)
+    {
+        int digits_count = Str::SI(((uint)_u32)).size();
+        int size_x = (digits_count) * UI4_FONT_WIDTH;
+        int size_y = UI4_FONT_HEIGHT;
+        return i2{size_x, size_y};
+    };
+
+};
+// namespace Size
+// {
+    
+//     // #define f2 {font_height*font_width*5, font_height*font_width*5};
+// };
+
+
+template <typename T>
+struct Area
+{
+    
+};
+
+struct RenderBox
+{
+
+};
+
+
+/* Generated Tree structure to be passed to the renderer */
+struct RenderTree
+{
+    // Tree<RenderBox> tree;
+};
+
+
+
+template <typename T>
+struct UIArray
+{
+    Arr<TreeNode<T>> array;
+};
+
+
+template <typename T>
+struct Node
+{
+    
+};
+
+
+struct Root
+{
+
+};
+
+
+};
