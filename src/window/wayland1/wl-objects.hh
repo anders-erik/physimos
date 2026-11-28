@@ -296,7 +296,7 @@ struct WL_Input
 
     Arr<UserInput> content_events;
 
-    KeyModifierState key_modifiers;
+    HID::ModKeys key_modifiers;
     // UserInputState state;
     MouseButtonState mouse_button_state;
 

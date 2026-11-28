@@ -76,7 +76,7 @@ struct UIEvent
         }
 
         KeyMods() = default;
-        KeyMods(KeyModifierState _key_modifer_state)
+        KeyMods(HID::ModKeys _key_modifer_state)
         {
             ctrl = _key_modifer_state.is(HID_CTRL);
             shift = _key_modifer_state.is(HID_SHIFT);

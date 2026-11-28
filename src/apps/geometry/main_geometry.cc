@@ -58,6 +58,15 @@ int main()
         // cube.draw();
     }
 
+    // HID::ModKeys mod_keys;
+    // mod_keys.press(HID::ModKeys::Ctrl);
+    // mod_keys.print();
+    // mod_keys.press(HID::ModKeys::Alt);
+    // mod_keys.print();
+    // mod_keys.release(HID::ModKeys::Ctrl);
+    // mod_keys.release(HID::ModKeys::Alt);
+    // mod_keys.print();
+
     float current_time_s = 0.0f;
     float previous_time_s = 0.0f;
     float delta_time_s = 0.0f;
@@ -96,6 +105,8 @@ int main()
         // geometry.set_time_s(current_s * 100.0f);
 
         // geometry.color += 0.001f;
+
+        
 
         // geometry.camera.rotate(f3::Z(), 0.01f);
 

@@ -52,7 +52,8 @@ struct UserInput
     UserInputData event_data;
 
     // What was the state when the event happened
-    KeyModifierState key_modifiers;
+    // KeyModifierState key_modifiers;
+    HID::ModKeys key_modifiers;
     MouseButtonState mouse_button_state;
     
 
@@ -61,7 +62,7 @@ struct UserInput
         :   event_type {_event_type},
             event_data {_event_data}
     {}
-    UserInput(UserInputType _event_type, UserInputData _event_data, KeyModifierState _key_modifiers) 
+    UserInput(UserInputType _event_type, UserInputData _event_data, HID::ModKeys _key_modifiers) 
         :   event_type {_event_type},
             event_data {_event_data},
             key_modifiers {_key_modifiers}

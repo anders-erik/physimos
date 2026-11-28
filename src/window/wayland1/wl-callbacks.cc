@@ -381,19 +381,19 @@ void keyboard_modifiers(
 
     
     if(mods_depressed_u8 & 0x1)
-        wayland->input.key_modifiers.press(HID_SHIFT);
+        wayland->input.key_modifiers.set(HID_SHIFT);
     else
-        wayland->input.key_modifiers.release(HID_SHIFT);
+        wayland->input.key_modifiers.unset(HID_SHIFT);
     
     if(mods_depressed_u8 & 0x4)
-        wayland->input.key_modifiers.press(HID_CTRL);
+        wayland->input.key_modifiers.set(HID_CTRL);
     else
-        wayland->input.key_modifiers.release(HID_CTRL);
+        wayland->input.key_modifiers.unset(HID_CTRL);
     
     if(mods_depressed_u8 & 0x8)
-        wayland->input.key_modifiers.press(HID_ALT);
+        wayland->input.key_modifiers.set(HID_ALT);
     else
-        wayland->input.key_modifiers.release(HID_ALT);
+        wayland->input.key_modifiers.unset(HID_ALT);
     
 
     // state->input.key_modifiers.print();
