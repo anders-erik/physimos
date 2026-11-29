@@ -19,23 +19,28 @@
 
 #define FONT_SIZE_PX 30
 
+/* Current UI targets */
+struct UITargets
+{
+    UINode* hover = nullptr;
+    UINode* grab = nullptr;
+    UINode* keyboard = nullptr;
+};
+
 struct UI
 {
     UINode root;
-    UIAllocator allocator;
+    // UIAllocator allocator;
+    UITargets targets;
     d2 current_pointer_pos = {0.0, 0.0};
-    UINode* current_hover_target = nullptr; // used to track when the pointer enters a new UINode
-    UINode* current_grab_target = nullptr; // the node that returned the most recent mouse grab callback return, and not yet returned a release
-    // UINode* current_keyboard_target = &root; // the node that is currently recieving keyboard input
-    UINode* current_keyboard_target = nullptr; // the node that is currently recieving keyboard input
 
     /** Appends a new node to the provided parent node. Returns new node. */
-    UINode* new_node(UINode* _parent);
+    // UINode* new_node(UINode* _parent);
     /** Recursively deletes all descendants from the allocator. Leaves the current node unchanged. */
-    void delete_node_descendants(UINode* _node);
+    // void delete_node_descendants(UINode* _node);
     /** Update the internal state of the ui based on user input.
         The data field will be passed to the callbacks. */
-    void process_user_input(HID::Input _user_input, void* _data);
+    void process_hid_input(HID::Input hid_input, void* _data);
     /* Returns nullptr when no match is found*/
     UINode* get_element_at_pos(d2 _pointer_pos);
     /* Requery the UI tree for current target */

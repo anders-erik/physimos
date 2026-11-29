@@ -50,27 +50,27 @@ struct UIEvent
     {
         user_input = _user_input;
 
-        if(_user_input.type == HID::UserInputType::MouseMove)
+        if(_user_input.type == HID::InputType::MouseMove)
         {
             type = mouse_move;
         }
-        else if(_user_input.type == HID::UserInputType::MouseClick && _user_input.data.mouse_click.action == HID::MouseButtonAction::Press)
+        else if(_user_input.type == HID::InputType::MouseClick && _user_input.data.mouse_click.action == HID::MouseButtonAction::Press)
         {
             type = mouse_press;
         }
-        else if(_user_input.type == HID::UserInputType::MouseClick && _user_input.data.mouse_click.action == HID::MouseButtonAction::Release)
+        else if(_user_input.type == HID::InputType::MouseClick && _user_input.data.mouse_click.action == HID::MouseButtonAction::Release)
         {
             type = mouse_release;
         }
-        else if(_user_input.type == HID::UserInputType::ScrollInput)
+        else if(_user_input.type == HID::InputType::Scroll)
         {
             type = mouse_scroll;
         }
-        else if(_user_input.type == HID::UserInputType::KeyInput && _user_input.data.key_input.action == HID::KeyButtonAction::Press)
+        else if(_user_input.type == HID::InputType::Key && _user_input.data.key_input.action == HID::KeyButtonAction::Press)
         {
             type = key_press;
         }
-        else if(_user_input.type == HID::UserInputType::KeyInput && _user_input.data.key_input.action == HID::KeyButtonAction::Release)
+        else if(_user_input.type == HID::InputType::Key && _user_input.data.key_input.action == HID::KeyButtonAction::Release)
         {
             type = key_release;
         }

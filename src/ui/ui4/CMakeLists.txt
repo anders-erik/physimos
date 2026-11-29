@@ -15,6 +15,7 @@ target_link_libraries(ui4_font_bitmap
 
 add_library(ui4
     ui.cc
+    ui_node.cc
 )
 
 target_link_libraries(ui4

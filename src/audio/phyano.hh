@@ -92,7 +92,7 @@ public:
 
 	void press(NoteName _note_name)
 	{
-		Print::ln(Str{"Pressed:  ", NoteSerializer::note_name_to_str(_note_name)});
+		// Print::ln(Str{"Pressed:  ", NoteSerializer::note_name_to_str(_note_name)});
 
 		AudioData16 note_data;
 		

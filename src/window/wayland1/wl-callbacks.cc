@@ -332,7 +332,7 @@ void keyboard_key(
     }
 
     HID::KeyInput key_input = {key, action};
-    HID::Input user_input = {   HID::UserInputType::KeyInput, 
+    HID::Input user_input = {   HID::InputType::Key, 
                                 key_input, 
                                 wayland->input.key_modifiers   };
     wayland->input.content_events.push_back(user_input);
@@ -575,7 +575,7 @@ pointer_motion(void *data,
                                                  - (py - wayland->surfaces.swr.surface.pixel_buffer.h)};
 
         HID::Input pointer_move_ev = { 
-            HID::UserInputType::MouseMove, 
+            HID::InputType::MouseMove, 
             HID::MouseMovement{ pos_content_previous_sane, wayland->input.pointer_pos_content_sane },
             wayland->input.key_modifiers
         };
@@ -787,7 +787,7 @@ pointer_button(void *data,
     {
 
         HID::Input pointer_click_ev = { 
-            HID::UserInputType::MouseClick, 
+            HID::InputType::MouseClick, 
             mouse_click,
             wayland->input.key_modifiers
         };
@@ -825,7 +825,7 @@ pointer_axis(void *data,
     // Print::ln(Str::UI(value));
 
     HID::ScrollInput scroll_input {direction};
-    HID::Input user_input = {HID::UserInputType::ScrollInput, scroll_input, wayland->input.key_modifiers};
+    HID::Input user_input = {HID::InputType::Scroll, scroll_input, wayland->input.key_modifiers};
     wayland->input.content_events.push_back(user_input);
 }
 

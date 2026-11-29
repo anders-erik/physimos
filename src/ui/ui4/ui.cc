@@ -19,89 +19,91 @@
 
 
 
-UINode* UI::new_node(UINode* _parent)
-{
-    UINode* child = allocator.new_node();
+// UINode* UI::new_node(UINode* _parent)
+// {
+//     UINode* child = allocator.new_node();
 
-    *child = UINode(); // initialize memory to prevent garbage data
+//     *child = UINode(); // initialize memory to prevent garbage data
 
-    child->parent = _parent;
-    child->box.pos = _parent->box.pos;
-    child->box.size = {10, 10};
+//     child->parent = _parent;
+//     child->box.pos = _parent->box.pos;
+//     child->box.size = {10, 10};
 
-    _parent->children.push_back(child);
+//     _parent->children.push_back(child);
 
-    return child;
-}
+//     return child;
+// }
 
 
-void UI::delete_node_descendants(UINode* _node)
-{
+// void UI::delete_node_descendants(UINode* _node)
+// {
 
-    for(uint i = 0; i < _node->children.count(); i++)
-    {
-        UINode* child = _node->children[i];
-        if(child->children.count() > 0)
-        {
-            delete_node_descendants(child);
-        }
+//     for(uint i = 0; i < _node->children.count(); i++)
+//     {
+//         UINode* child = _node->children[i];
+//         if(child->children.count() > 0)
+//         {
+//             delete_node_descendants(child);
+//         }
         
-        allocator.delete_node(child);
-    }
+//         allocator.delete_node(child);
+//     }
 
-    _node->children.clear();
+//     _node->children.clear();
 
-    return;
-}
-
-
+//     return;
+// }
 
 
-void UI::process_user_input(HID::Input _user_input, void* _data)
+
+
+void UI::process_hid_input(HID::Input hid_input, void* _data)
 {
     UIEvent ui_event;
-    ui_event.set_hid(_user_input);
+    ui_event.set_hid(hid_input);
 
-    if(_user_input.is_mouse_move())
-        current_pointer_pos = _user_input.data.move.new_pos;
+    if(hid_input.is_mouse_move())
+        current_pointer_pos = hid_input.data.move.new_pos;
 
     // UINode* event_target = nullptr;
     // UIEventReturn event_return;
 
     
-    if(current_grab_target != nullptr) // Short circuit event handling when grabbing a node
+    if(targets.grab != nullptr) // Short circuit event handling when grabbing a node
     {
         ui_event.target_is_grabbed = true;
 
-        current_grab_target->trigger_ui_event(ui_event, _data);
+        targets.grab->trigger_ui_event(ui_event, _data);
         
-        if(_user_input.is_mouse_release())
-            current_grab_target = nullptr;
+        if(hid_input.is_mouse_release())
+            targets.grab = nullptr;
 
         return;
     }
 
 
-    if(_user_input.type == HID::UserInputType::MouseMove)
+    if(hid_input.type == HID::InputType::MouseMove)
     {
+        // Print::ln("MouseMove");
         UINode* new_hover_target = get_current_pointer_target();
-        bool hover_target_changed = new_hover_target != current_hover_target;
+        Print::ln({"new_hover_target = ", Str::SI((i64)new_hover_target)});
+        bool hover_target_changed = new_hover_target != targets.hover;
 
         if(!hover_target_changed) // only trigger callbacks when a change in target took place!
         {
-            if(current_hover_target != nullptr)
-                current_hover_target->trigger_ui_event(ui_event, _data);
+            if(targets.hover != nullptr)
+                targets.hover->trigger_ui_event(ui_event, _data);
         }
         else if(hover_target_changed)
         {
-            bool current_hover_target_exists = current_hover_target != nullptr;
+            bool current_hover_target_exists = targets.hover != nullptr;
             
             // unhover old target
             if(current_hover_target_exists && hover_target_changed)
             {
-                current_hover_target->trigger_ui_event(ui_event, _data); // Process the move-event BEFORE EXITING entering
+                targets.hover->trigger_ui_event(ui_event, _data); // Process the move-event BEFORE EXITING entering
                 ui_event.type = UIEvent::mouse_exit;
-                current_hover_target->trigger_ui_event(ui_event, _data);
+                targets.hover->trigger_ui_event(ui_event, _data);
             }
 
             // hover new target
@@ -110,37 +112,40 @@ void UI::process_user_input(HID::Input _user_input, void* _data)
                 ui_event.type = UIEvent::mouse_enter;
                 new_hover_target->trigger_ui_event(ui_event, _data);
                 // Process a move-event AFTER entering
-                ui_event.set_hid(_user_input);
+                ui_event.set_hid(hid_input);
                 new_hover_target->trigger_ui_event(ui_event, _data);
             }
 
-            current_hover_target = new_hover_target;
+            targets.hover = new_hover_target;
         }
     }
-    else if(_user_input.type == HID::UserInputType::MouseClick)
+    else if(hid_input.type == HID::InputType::MouseClick)
     {
         UINode* new_click_target = get_current_pointer_target();
+        Print::ln("clicked detected in ui");
+        Print::ln({"target address: ", Str::SI((i64)new_click_target)});
         // event_target = get_current_pointer_target();
 
         // Try to click new target
         if(new_click_target != nullptr)
         {
+            Print::ln("clicked on no-null click target");
             UIEventReturn return_value = new_click_target->trigger_ui_event(ui_event, _data);
 
             if(return_value.type == UIEventReturn::node_keyboard_grab)
-                current_keyboard_target = new_click_target;
+                targets.keyboard = new_click_target;
         }
-        current_grab_target = new_click_target;
+        targets.grab = new_click_target;
     }
-    else if(_user_input.type == HID::UserInputType::KeyInput)
+    else if(hid_input.type == HID::InputType::Key)
     {
-        if(current_keyboard_target != nullptr)
-            current_keyboard_target->trigger_ui_event(ui_event, _data);
+        if(targets.keyboard != nullptr)
+            targets.keyboard->trigger_ui_event(ui_event, _data);
     }
-    else if(_user_input.type == HID::UserInputType::ScrollInput)
+    else if(hid_input.type == HID::InputType::Scroll)
     {
-        if(current_hover_target != nullptr)
-            current_hover_target->trigger_ui_event(ui_event, _data);
+        if(targets.hover != nullptr)
+            targets.hover->trigger_ui_event(ui_event, _data);
     }
 
 }

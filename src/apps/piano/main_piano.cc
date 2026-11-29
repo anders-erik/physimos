@@ -34,6 +34,10 @@ int main(int argc, char** argv)
 
     printf("sizeof(UI) = %li \n", sizeof(UI));
 
+    UINodeTyped typed_ui_node;
+    // typed_ui_node.type = UINodeType::Label;
+    // typed_ui_node.type = UINode::NodeType::Base;
+
     Print::line("asdf", "ghjk");
     // Str str = Str{3, 'a'}; // not valid because the 3 is not unsigned integer, thus triggering the variadic template constructor
     Str str = Str{(unsigned int)3, 'a'};

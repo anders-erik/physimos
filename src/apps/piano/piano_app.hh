@@ -83,7 +83,7 @@ struct PianoApp
 
             for(uint i = 0; i < events.count(); i++)
             {
-                piano_ui.ui.process_user_input(events[i], this);
+                piano_ui.ui.process_hid_input(events[i], this);
             }
 
 

@@ -265,7 +265,7 @@ UIEventReturn uic_piano_root_callback(UI_CALLBACK_PARAMS(PianoApp))
     
     case UIEvent::mouse_press:
         {
-            data->piano_ui.ui.current_keyboard_target = node;
+            data->piano_ui.ui.targets.keyboard = node;
             node->visibility.set_color(0xFF556677);
         }
         break;
@@ -285,7 +285,8 @@ void UIC_piano::init(UI& ui)
     d2 root_size = {400, 200};
     UIBox root_box = {root_pos, root_size};
 
-    root = ui.new_node(&ui.root);
+    root = ui.root.add_child();
+    // root = &ui.root;
     root->box = root_box;
     root->visibility.set_color(0xFF444444);
     root->event_callback = UI_CALLBACK_CAST uic_piano_root_callback;
@@ -297,42 +298,42 @@ void UIC_piano::init(UI& ui)
     double white_key_y_pos = root_pos.y + 10.0;
 
 
-    C4_node =  ui.new_node(root);
+    C4_node =  root->add_child();
     C4_node->box = UIBox({60.0, white_key_y_pos}, white_key_size);
     C4_node->visibility.set_color(white_key_color);
     C4_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST C4_event_callback;
 
-    D4_node =  ui.new_node(root);
+    D4_node =  root->add_child();
     D4_node->box = UIBox({95.0, white_key_y_pos}, white_key_size);
     D4_node->visibility.set_color(white_key_color);
     D4_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST D4_event_callback;
 
-    E4_node =  ui.new_node(root);
+    E4_node =  root->add_child();
     E4_node->box = UIBox({130.0, white_key_y_pos}, white_key_size);
     E4_node->visibility.set_color(white_key_color);
     E4_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST E4_event_callback;
 
-    F4_node =  ui.new_node(root);
+    F4_node =  root->add_child();
     F4_node->box = UIBox({165.0, white_key_y_pos}, white_key_size);
     F4_node->visibility.set_color(white_key_color);
     F4_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST F4_event_callback;
 
-    G4_node =  ui.new_node(root);
+    G4_node =  root->add_child();
     G4_node->box = UIBox({200.0, white_key_y_pos}, white_key_size);
     G4_node->visibility.set_color(white_key_color);
     G4_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST G4_event_callback;
 
-    A4_node =  ui.new_node(root);
+    A4_node =  root->add_child();
     A4_node->box = UIBox({235.0, white_key_y_pos}, white_key_size);
     A4_node->visibility.set_color(white_key_color);
     A4_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST A4_event_callback;
 
-    B4_node =  ui.new_node(root);
+    B4_node =  root->add_child();
     B4_node->box = UIBox({270.0, white_key_y_pos}, white_key_size);
     B4_node->visibility.set_color(white_key_color);
     B4_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST B4_event_callback;
 
-    C5_node =  ui.new_node(root);
+    C5_node =  root->add_child();
     C5_node->box = UIBox({305.0, white_key_y_pos}, white_key_size);
     C5_node->visibility.set_color(white_key_color);
     C5_node->event_callback = PIANO_UI_EVENT_CALLBACK_CAST C5_event_callback;

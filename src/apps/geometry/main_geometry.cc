@@ -207,6 +207,8 @@ int main()
         }
         user_inputs.clear();
 
+        
+
         if(wayland.surfaces.render_type == WaylandRenderingType::SWR)
         {
             swrenderer.set_buffer( wayland.get_content_buffer() );
@@ -219,7 +221,8 @@ int main()
             wayland.surfaces.opengl.egl.swap_buffers();
         }
 
-        usleep(10000);
+        // usleep(10000);
+        usleep(1000);
 
         // prev_time = clock.get_unix_epoch_ms();
         // clock.print_current_m_sec();

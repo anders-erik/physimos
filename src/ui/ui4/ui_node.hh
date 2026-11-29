@@ -1,6 +1,8 @@
 
 #pragma once
 
+#include <cstdlib>
+
 #include "lib/bitmap.hh"
 #include "lib/arr.hh"
 #include "lib/defs.hh"
@@ -44,15 +46,15 @@ struct UINodeVisibility
         value.null = nullptr;
     }
 
-    void set_bitmap()
-    {
-        try_delete_bitmap();
+    // void set_bitmap()
+    // {
+    //     try_delete_bitmap();
 
-        type = BITMAP;
-        value.bitmap = new Bitmap(10, 10);
-        value.bitmap->set_format(PX32F::ARGB);
-        value.bitmap->clear(0xFFFFFFFF);
-    }
+    //     type = BITMAP;
+    //     value.bitmap = new Bitmap(10, 10);
+    //     value.bitmap->set_format(PX32F::ARGB);
+    //     value.bitmap->clear(0xFFFFFFFF);
+    // }
 
     void set_bitmap(uint _width, uint _height)
     {
@@ -79,23 +81,26 @@ struct UINodeVisibility
 
 
 // Provides the information necessary to invoke and provide data for an event callback
-template <typename A, typename C>
-struct CallbackContext
-{
-    UIEventReturn (*callback_fn)(UIEvent, CallbackContext<A, C>*) = nullptr;
-    void* app = nullptr;
-    void* ui = nullptr;
-    void* uic = nullptr;
-    void* node = nullptr;
-};
+// template <typename A, typename C>
+// struct CallbackContext
+// {
+//     UIEventReturn (*callback_fn)(UIEvent, CallbackContext<A, C>*) = nullptr;
+//     void* app = nullptr;
+//     void* ui = nullptr;
+//     void* uic = nullptr;
+//     void* node = nullptr;
+// };
 
-
-// template <typename T>
+/* Base node class of UI4 framework */
 struct UINode
 {
-    UINode* parent = nullptr;
-    Arr<UINode*> children;
-    UIBox box;
+    UINode* parent = nullptr; // Parent, and also owner, of the current node
+    Arr<UINode*> children; // Pointers to children of the current node. NOTE: all children are directly owned by the current node!
+    UIBox box; // Describes the size and position of the UINode. The position is relative to the parent origin!
+    UINodeVisibility visibility; // Describes the vasual characteristics of the node. This is mostly used by the renderer.
+    UIEventReturn (*event_callback)(UINode*, UIEvent, void*) = nullptr; // Main event callback function
+    void* uic = nullptr; // Points to the component that controls the node
+
 
     /* Used for typed nodes that provide data pointers for basic types */
     enum class DataType
@@ -123,10 +128,6 @@ struct UINode
     } data_;
     static_assert(sizeof(Data) == 8);
 
-    
-
-    UINodeVisibility visibility;
-    bool custom_render = false; // This should stop the current rendering tree traversal and rely on external call for rendering
     enum class NodeType
     {
         Base,
@@ -135,18 +136,7 @@ struct UINode
     Str str; // used for rendering a string NOT bound using the data type. e.g. a label
 
 
-    // Arr<callback_fn> callbacks;
 
-    UIEventReturn (*event_callback)(UINode*, UIEvent, void*) = nullptr;
-    // Provides a pointer to the component that controls this particular node
-    void* uic = nullptr;
-    // struct Context
-    // {
-    //     UI* ui = nullptr;
-    //     void* app = nullptr;
-    //     void* uic = nullptr;
-    // } context;
-    // CallbackContext<int, bool> callback_context;
 
     UINode()
     {
@@ -157,14 +147,20 @@ struct UINode
     {
         init();
     }
-
-    void init()
+    ~UINode()
     {
-        visibility.type = UINodeVisibility::COLOR;
-        visibility.value.color = 0x558855FF;
+        for(uint i = 0; i < children.count(); i ++)
+        {
+            // free(children[i]);
+        }
     }
 
-    // bool has_callback() { return event_callback == nullptr ? false : true;  }
+
+    void init();
+    UINode* add_child();
+    void delete_node_descendants();
+
+
     UIEventReturn trigger_ui_event(UIEvent ui_event, void* data_ptr)
     {
         if(event_callback == nullptr) return {};
@@ -172,13 +168,6 @@ struct UINode
         return event_callback(this, ui_event, data_ptr);
     }
 
-    void set_color(PX32 _color)
-    {
-        if(type == NodeType::String)
-            type = NodeType::Base;
-
-        visibility.set_color(_color);
-    }
 
     void* get_data_ptr() {if(data_type != DataType::ptr) throw; return data_.PTR;}
     f64*  get_data_f64_ptr() {if(data_type != DataType::f64_ptr) throw; return data_.F64_PTR;}
@@ -227,11 +216,11 @@ struct UINode
         return true;
     }
 
-    Bitmap* set_bitmap()
-    {
-        visibility.set_bitmap(box.size.x, box.size.y);
-        return visibility.value.bitmap;
-    }
+    // Bitmap* set_bitmap()
+    // {
+    //     visibility.set_bitmap(box.size.x, box.size.y);
+    //     return visibility.value.bitmap;
+    // }
 
     void set_str(Str _str)
     {
@@ -269,5 +258,33 @@ struct UINode
 
     }
 };
+
+enum class UINodeType
+{
+    Base,
+    Label,
+    Button,
+};
+
+// UINodeType extend
+// {
+//     asdf,
+//     fdsa,
+// };
+
+// UINodeType::asdf;
+
+// template <typename T>
+struct UINodeTyped : public UINode
+{
+    UINodeType nodetype;
+    // T value;
+
+    bool is(UINodeType _node_type)
+    {
+        return nodetype == _node_type ? true : false;
+    }
+};
+
 
 

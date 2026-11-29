@@ -5,7 +5,7 @@
 #define MAX_UI_NODES 100
 
 
-
+/* Alloactes base-UINodes contigously */
 struct UIAllocator
 {
     UINode nodes[MAX_UI_NODES];

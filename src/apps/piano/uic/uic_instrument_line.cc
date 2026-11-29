@@ -302,13 +302,15 @@ void UIC_InstrumentLine::init(UIAppContext<PianoApp> _context, InstrumentLine* _
 
 
 
-    uic_root = context.ui->new_node(&_parent_node);
+    // uic_root = context.ui->new_node(&_parent_node);
+    uic_root = _parent_node.add_child();
     uic_root->box = root_box;
     uic_root->event_callback = UI_CALLBACK_CAST uic_instrument_line_root_callback;
     uic_root->uic = this;
     
     
-    Bitmap* root_bitmap = uic_root->set_bitmap();
+    // Bitmap* root_bitmap = uic_root->set_bitmap();
+    uic_root->visibility.set_bitmap(uic_root->box.size.x, uic_root->box.size.y);
     reload_background();
     // PixelBuffer pix_buf {root_bitmap->get_data_mut(), root_box.size.x, root_box.size.y, PX32F::ARGB, PixelBuffer::Bottom};
     // SWR::Renderer renderer {pix_buf};
@@ -327,7 +329,8 @@ void UIC_InstrumentLine::init(UIAppContext<PianoApp> _context, InstrumentLine* _
 
 
 
-    create_new_line_note = context.ui->new_node(uic_root);
+    // create_new_line_note = context.ui->new_node(uic_root);
+    create_new_line_note = uic_root->add_child();
     create_new_line_note->box = UIBox{  {uic_root->box.pos.x + uic_root->box.size.x - 40.0, uic_root->box.pos.y + uic_root->box.size.y - 40.0},
                                         {30.0, 30.0}};
     create_new_line_note->visibility.set_color(0xFF111111);
@@ -345,8 +348,11 @@ void UIC_InstrumentLine::init(UIAppContext<PianoApp> _context, InstrumentLine* _
 
 void UIC_InstrumentLine::reload_notes()
 {
+    // TODO:: remove dependency on allocator and instead use the tree-allocation behavior of the UINode!
     for(uint i = 0; i < line_note_nodes.count(); i++)
-        context.ui->allocator.delete_node(line_note_nodes[i]);
+        free(line_note_nodes[i]);
+        // context.ui->allocator.delete_node(line_note_nodes[i]);
+
     line_note_nodes.clear();   
 
     for(int i = 0; i < instrument_line->line_notes.count(); i++)
@@ -379,7 +385,8 @@ void UIC_InstrumentLine::reload_background()
 
 void UIC_InstrumentLine::add_line_note_node(LineNote* _line_note)
 {
-    UINode* new_node = context.ui->new_node(uic_root);
+    // UINode* new_node = context.ui->new_node(uic_root);
+    UINode* new_node = uic_root->add_child();
     line_note_nodes.push_back(new_node);
 
     f64 line_duration_ms = instrument_line->line_audio_data.duration_s_double() * 1000.0;

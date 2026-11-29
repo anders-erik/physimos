@@ -399,6 +399,7 @@ void WL_Surfaces::commit()
         wl_surface_damage_buffer(opengl.wl_surface, 0, 0, opengl.surface_size().x, opengl.surface_size().y);
         wl_surface_commit(opengl.wl_surface);
         opengl.surface_is_busy = false;
+        // opengl.egl.swap_buffers();
     }
     // test.commit();
     // egl.commit();
