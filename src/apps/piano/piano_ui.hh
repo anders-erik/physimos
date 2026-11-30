@@ -28,6 +28,8 @@ public:
     UIC_piano uic_piano;
     UIC_Song uic_song;
 
+    UINode* label_node_1 = nullptr; // child of the root ui node
+
     f64 bound_f64 = 1.0;
     f64 bound_f64_A = 1.0;
     f64 bound_f64_B = 1.0;

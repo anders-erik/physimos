@@ -66,7 +66,7 @@ UIEventReturn third_button_callback(PIANO_UI_EVENT_CALLBACK_PARAMETERS)
 
 UIEventReturn piano_ui_root_callback(PIANO_UI_EVENT_CALLBACK_PARAMETERS)
 {
-    Print::ln("asdfasdfasdf");
+    // Print::ln("asdfasdfasdf");
     switch (ui_event.type)
     {
     case UIEvent::mouse_press:
@@ -134,7 +134,7 @@ void editable_string_key_press(PIANO_UI_CALLBACK_PARAMETERS)
     The available data is stored in the node data pointer, and no external data is provided, this the parameter is null. */
 UIEventReturn f64_ui_callback(UI_CALLBACK_PARAMS(void))
 {
-    Print::ln("f64 callback!");
+    // Print::ln("f64 callback!");
 
     if(!node->is_type(UINode::DataType::f64_ptr))
     {
@@ -229,36 +229,41 @@ void PianoUI::init(PianoApp* _piano_app, PixelBuffer _pixel_buffer)
     ui.root.event_callback = UI_CALLBACK_CAST piano_ui_root_callback;
 
 
+    label_node_1 = ui.root.child_add(UINode::UINodeType::Label);
+    {
+        UINodeLabel* _label_node_1 = (UINodeLabel*) label_node_1;
+        _label_node_1->hello_from_label();
+    }
     
-    UINode* node_f64 = ui.root.add_child();
+    UINode* node_f64 = ui.root.child_add();
     node_f64->box = UIBox{{40, 500}, {100, 20}};
     // node_f64->data = &bound_f64;
     node_f64->set_data<f64*>(UINode::DataType::f64_ptr, &bound_f64);
     node_f64->event_callback = UI_CALLBACK_CAST f64_ui_callback;
 
-    UINode* node_f64_A = ui.root.add_child();
+    UINode* node_f64_A = ui.root.child_add();
     node_f64_A->box = UIBox{{40, 550}, {100, 20}};
     node_f64_A->set_data<f64*>(UINode::DataType::f64_ptr, &bound_f64_A);
     node_f64_A->event_callback = UI_CALLBACK_CAST f64_ui_callback;
 
-    UINode* node_f64_B = ui.root.add_child();
+    UINode* node_f64_B = ui.root.child_add();
     node_f64_B->box = UIBox{{40, 600}, {100, 20}};
     node_f64_B->set_data<f64*>(UINode::DataType::f64_ptr, &bound_f64_B);
     node_f64_B->event_callback = UI_CALLBACK_CAST f64_ui_callback;
 
-    UINode* node_bound_str = ui.root.add_child();
+    UINode* node_bound_str = ui.root.child_add();
     node_bound_str->box = UIBox{{40, 650}, {100, 20}};
     node_bound_str->set_data<Str*>(UINode::DataType::Str_ptr, &bound_str);
     node_bound_str->event_callback = UI_CALLBACK_CAST str_ui_callback;
 
-    UINode* node_owned_i64 = ui.root.add_child();
+    UINode* node_owned_i64 = ui.root.child_add();
     node_owned_i64->box = UIBox{{40, 700}, {100, 20}};
     node_owned_i64->set_data<i64>(UINode::DataType::i64, 0);
     node_owned_i64->event_callback = UI_CALLBACK_CAST i64_ui_callback;
 
     
 
-    UINode* third_button =  ui.root.add_child();
+    UINode* third_button =  ui.root.child_add();
     // third_button->box = UIBox({ui.root.box.size.x-50, ui.root.box.size.y-50}, {35, 35}); // ORIGINAL
     // third_button->box = UIBox({ui.root.box.size.x-50, ui.root.box.size.y-20}, {35, 35}); // OK
     // third_button->box = UIBox({ui.root.box.size.x-50, -20.0}, {35, 35}); // OK
@@ -271,7 +276,7 @@ void PianoUI::init(PianoApp* _piano_app, PixelBuffer _pixel_buffer)
 
 
 
-    UINode* string_node = ui.root.add_child();
+    UINode* string_node = ui.root.child_add();
     // ui_string.visibility.set_bitmap();
     string_node->box.pos = {400, 50};
     string_node->set_str("Physimos!WM");

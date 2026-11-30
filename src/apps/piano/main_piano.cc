@@ -34,7 +34,8 @@ int main(int argc, char** argv)
 
     printf("sizeof(UI) = %li \n", sizeof(UI));
 
-    UINodeTyped typed_ui_node;
+    
+    // UINodeTyped typed_ui_node;
     // typed_ui_node.type = UINodeType::Label;
     // typed_ui_node.type = UINode::NodeType::Base;
 

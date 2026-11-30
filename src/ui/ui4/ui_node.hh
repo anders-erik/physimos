@@ -102,6 +102,13 @@ struct UINode
     void* uic = nullptr; // Points to the component that controls the node
 
 
+    enum class UINodeType
+    {
+        Base,
+        Label,
+        Button,
+    } node_type = UINodeType::Base;
+
     /* Used for typed nodes that provide data pointers for basic types */
     enum class DataType
     {
@@ -147,6 +154,10 @@ struct UINode
     {
         init();
     }
+    UINode(UINodeType _node_type)
+    {
+        node_type = _node_type;
+    }
     ~UINode()
     {
         for(uint i = 0; i < children.count(); i ++)
@@ -157,7 +168,9 @@ struct UINode
 
 
     void init();
-    UINode* add_child();
+    UINode* child_add();
+    UINode* child_add(UINodeType _node_type);
+    void child_delete(UINode* node_to_delete);
     void delete_node_descendants();
 
 
@@ -259,12 +272,12 @@ struct UINode
     }
 };
 
-enum class UINodeType
-{
-    Base,
-    Label,
-    Button,
-};
+// enum class UINodeType
+// {
+//     Base,
+//     Label,
+//     Button,
+// };
 
 // UINodeType extend
 // {
@@ -275,16 +288,16 @@ enum class UINodeType
 // UINodeType::asdf;
 
 // template <typename T>
-struct UINodeTyped : public UINode
-{
-    UINodeType nodetype;
-    // T value;
+// struct UINodeTyped : public UINode
+// {
+//     UINodeType nodetype;
+//     // T value;
 
-    bool is(UINodeType _node_type)
-    {
-        return nodetype == _node_type ? true : false;
-    }
-};
+//     bool is(UINodeType _node_type)
+//     {
+//         return nodetype == _node_type ? true : false;
+//     }
+// };
 
 
 

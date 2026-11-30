@@ -11,6 +11,7 @@
 #include "io/hid/input.hh"
 
 #include "ui_node.hh"
+#include "ui_node_label.hh"
 #include "ui_event.hh"
 #include "ui_font_bitmap.hh"
 #include "ui_allocator.hh"

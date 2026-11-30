@@ -86,7 +86,7 @@ void UI::process_hid_input(HID::Input hid_input, void* _data)
     {
         // Print::ln("MouseMove");
         UINode* new_hover_target = get_current_pointer_target();
-        Print::ln({"new_hover_target = ", Str::SI((i64)new_hover_target)});
+        // Print::ln({"new_hover_target = ", Str::SI((i64)new_hover_target)});
         bool hover_target_changed = new_hover_target != targets.hover;
 
         if(!hover_target_changed) // only trigger callbacks when a change in target took place!
@@ -122,8 +122,8 @@ void UI::process_hid_input(HID::Input hid_input, void* _data)
     else if(hid_input.type == HID::InputType::MouseClick)
     {
         UINode* new_click_target = get_current_pointer_target();
-        Print::ln("clicked detected in ui");
-        Print::ln({"target address: ", Str::SI((i64)new_click_target)});
+        // Print::ln("clicked detected in ui");
+        // Print::ln({"target address: ", Str::SI((i64)new_click_target)});
         // event_target = get_current_pointer_target();
 
         // Try to click new target
