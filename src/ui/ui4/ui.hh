@@ -31,14 +31,14 @@ struct UITargets
 struct UI
 {
     UINode root;
-    // UIAllocator allocator;
+    UIAllocator allocator;
     UITargets targets;
     d2 current_pointer_pos = {0.0, 0.0};
 
     /** Appends a new node to the provided parent node. Returns new node. */
-    // UINode* new_node(UINode* _parent);
+    UINode* new_node(UINode* _parent);
     /** Recursively deletes all descendants from the allocator. Leaves the current node unchanged. */
-    // void delete_node_descendants(UINode* _node);
+    void delete_node_descendants(UINode* _node);
     /** Update the internal state of the ui based on user input.
         The data field will be passed to the callbacks. */
     void process_hid_input(HID::Input hid_input, void* _data);

@@ -218,6 +218,7 @@ void PianoUI::init(PianoApp* _piano_app, PixelBuffer _pixel_buffer)
     renderer.set_buffer(_pixel_buffer);
 
     // ui.root.box = Box({300, 300}, {100, 100});
+    ui.root = UINode();
     ui.root.box = UIBox({0, 0}, {_pixel_buffer.w, _pixel_buffer.h});
     ui.root.visibility.set_color(0xFF222222);
     // ui.root.handle_key_press = PIANO_UI_CALLBACK_CAST phyano_keypress_callback;
@@ -229,41 +230,45 @@ void PianoUI::init(PianoApp* _piano_app, PixelBuffer _pixel_buffer)
     ui.root.event_callback = UI_CALLBACK_CAST piano_ui_root_callback;
 
 
-    label_node_1 = ui.root.child_add(UINode::UINodeType::Label);
-    {
-        UINodeLabel* _label_node_1 = (UINodeLabel*) label_node_1;
-        _label_node_1->hello_from_label();
-    }
+    // label_node_1 = ui.root.child_add(UINode::UINodeType::Label);
+    // {
+    //     UINodeLabel* _label_node_1 = (UINodeLabel*) label_node_1;
+    //     _label_node_1->hello_from_label();
+    // }
+    label_node_1 = ui.new_node(&ui.root);
+    label_node_1->data_manager.set(UINodeDataManager::Type::Label);
+    label_node_1->box = {{200, 200}, {300, 20}};
+
     
-    UINode* node_f64 = ui.root.child_add();
+    UINode* node_f64 = ui.new_node(&ui.root);
     node_f64->box = UIBox{{40, 500}, {100, 20}};
     // node_f64->data = &bound_f64;
     node_f64->set_data<f64*>(UINode::DataType::f64_ptr, &bound_f64);
     node_f64->event_callback = UI_CALLBACK_CAST f64_ui_callback;
 
-    UINode* node_f64_A = ui.root.child_add();
+    UINode* node_f64_A = ui.new_node(&ui.root);
     node_f64_A->box = UIBox{{40, 550}, {100, 20}};
     node_f64_A->set_data<f64*>(UINode::DataType::f64_ptr, &bound_f64_A);
     node_f64_A->event_callback = UI_CALLBACK_CAST f64_ui_callback;
 
-    UINode* node_f64_B = ui.root.child_add();
+    UINode* node_f64_B = ui.new_node(&ui.root);
     node_f64_B->box = UIBox{{40, 600}, {100, 20}};
     node_f64_B->set_data<f64*>(UINode::DataType::f64_ptr, &bound_f64_B);
     node_f64_B->event_callback = UI_CALLBACK_CAST f64_ui_callback;
 
-    UINode* node_bound_str = ui.root.child_add();
+    UINode* node_bound_str = ui.new_node(&ui.root);
     node_bound_str->box = UIBox{{40, 650}, {100, 20}};
     node_bound_str->set_data<Str*>(UINode::DataType::Str_ptr, &bound_str);
     node_bound_str->event_callback = UI_CALLBACK_CAST str_ui_callback;
 
-    UINode* node_owned_i64 = ui.root.child_add();
+    UINode* node_owned_i64 = ui.new_node(&ui.root);
     node_owned_i64->box = UIBox{{40, 700}, {100, 20}};
     node_owned_i64->set_data<i64>(UINode::DataType::i64, 0);
     node_owned_i64->event_callback = UI_CALLBACK_CAST i64_ui_callback;
 
     
 
-    UINode* third_button =  ui.root.child_add();
+    UINode* third_button =  ui.new_node(&ui.root);
     // third_button->box = UIBox({ui.root.box.size.x-50, ui.root.box.size.y-50}, {35, 35}); // ORIGINAL
     // third_button->box = UIBox({ui.root.box.size.x-50, ui.root.box.size.y-20}, {35, 35}); // OK
     // third_button->box = UIBox({ui.root.box.size.x-50, -20.0}, {35, 35}); // OK
@@ -276,7 +281,7 @@ void PianoUI::init(PianoApp* _piano_app, PixelBuffer _pixel_buffer)
 
 
 
-    UINode* string_node = ui.root.child_add();
+    UINode* string_node = ui.new_node(&ui.root);
     // ui_string.visibility.set_bitmap();
     string_node->box.pos = {400, 50};
     string_node->set_str("Physimos!WM");

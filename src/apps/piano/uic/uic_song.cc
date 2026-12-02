@@ -217,7 +217,7 @@ void UIC_Song::init(PianoApp& piano_app)
     UIBox root_box = UIBox({500, 100}, {300, 250});
 
     // root = UINode();
-    root = ui->root.child_add();
+    root = ui->new_node(&ui->root);
     root->box = root_box;
     root->visibility.set_color(0xFF444444);
 
@@ -225,20 +225,20 @@ void UIC_Song::init(PianoApp& piano_app)
     uic_instrument_line.init({ui, &piano_app}, &song->piano_line, *root);
 
 
-    play_button =  root->child_add();
+    play_button = ui->new_node(root);
     play_button->box = UIBox({root_box.pos.x + 170.0, root_box.pos.y + 190.0}, {50, 50});
     // play_button->color = 0xFF449944;
     play_button->visibility.set_color(0xFF449944);
     // Print::ln("UIC_Song::init");
     play_button->event_callback = UI_CALLBACK_CAST play_button_callback;
 
-    stop_button = root->child_add();
+    stop_button = ui->new_node(root);
     stop_button->box = UIBox({root_box.pos.x + 230.0, root_box.pos.y + 190.0}, {50, 50});
     stop_button->visibility.set_color(0xFF995544);
     stop_button->event_callback = UI_CALLBACK_CAST stop_button_callback;
 
      
-    song_length_label = root->child_add();
+    song_length_label = ui->new_node(root);;
     song_length_label->box = UIBox({root_box.pos.x + 10.0, root_box.pos.y + 210.0}, {50, 50});
     song_length_label->set_str(Str::UI(song->sampling_config.duration_us));
     song_length_label->event_callback = UI_CALLBACK_CAST song_length_label_callback;

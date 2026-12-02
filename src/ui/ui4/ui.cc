@@ -19,40 +19,40 @@
 
 
 
-// UINode* UI::new_node(UINode* _parent)
-// {
-//     UINode* child = allocator.new_node();
+UINode* UI::new_node(UINode* _parent)
+{
+    UINode* child = allocator.new_node();
 
-//     *child = UINode(); // initialize memory to prevent garbage data
+    *child = UINode(); // initialize memory to prevent garbage data
 
-//     child->parent = _parent;
-//     child->box.pos = _parent->box.pos;
-//     child->box.size = {10, 10};
+    child->parent = _parent;
+    child->box.pos = _parent->box.pos;
+    child->box.size = {10, 10};
 
-//     _parent->children.push_back(child);
+    _parent->children.push_back(child);
 
-//     return child;
-// }
+    return child;
+}
 
 
-// void UI::delete_node_descendants(UINode* _node)
-// {
+void UI::delete_node_descendants(UINode* _node)
+{
 
-//     for(uint i = 0; i < _node->children.count(); i++)
-//     {
-//         UINode* child = _node->children[i];
-//         if(child->children.count() > 0)
-//         {
-//             delete_node_descendants(child);
-//         }
+    for(uint i = 0; i < _node->children.count(); i++)
+    {
+        UINode* child = _node->children[i];
+        if(child->children.count() > 0)
+        {
+            delete_node_descendants(child);
+        }
         
-//         allocator.delete_node(child);
-//     }
+        allocator.delete_node(child);
+    }
 
-//     _node->children.clear();
+    _node->children.clear();
 
-//     return;
-// }
+    return;
+}
 
 
 

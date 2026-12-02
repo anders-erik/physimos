@@ -10,6 +10,7 @@
 #include "ui_box.hh"
 #include "ui_event.hh"
 #include "ui_font_bitmap.hh"
+#include "ui_components.hh"
 #include "ui_defs.hh"
 
 struct UINodeVisibility
@@ -80,16 +81,7 @@ struct UINodeVisibility
 };
 
 
-// Provides the information necessary to invoke and provide data for an event callback
-// template <typename A, typename C>
-// struct CallbackContext
-// {
-//     UIEventReturn (*callback_fn)(UIEvent, CallbackContext<A, C>*) = nullptr;
-//     void* app = nullptr;
-//     void* ui = nullptr;
-//     void* uic = nullptr;
-//     void* node = nullptr;
-// };
+
 
 /* Base node class of UI4 framework */
 struct UINode
@@ -101,13 +93,16 @@ struct UINode
     UIEventReturn (*event_callback)(UINode*, UIEvent, void*) = nullptr; // Main event callback function
     void* uic = nullptr; // Points to the component that controls the node
 
+    UINodeDataManager data_manager;
 
-    enum class UINodeType
-    {
-        Base,
-        Label,
-        Button,
-    } node_type = UINodeType::Base;
+    
+
+    // enum class UINodeType
+    // {
+    //     Base,
+    //     Label,
+    //     Button,
+    // } node_type = UINodeType::Base;
 
     /* Used for typed nodes that provide data pointers for basic types */
     enum class DataType
@@ -154,9 +149,9 @@ struct UINode
     {
         init();
     }
-    UINode(UINodeType _node_type)
+    UINode(UINodeDataManager::Type _node_type)
     {
-        node_type = _node_type;
+        data_manager.set(_node_type);
     }
     ~UINode()
     {
@@ -168,10 +163,10 @@ struct UINode
 
 
     void init();
-    UINode* child_add();
-    UINode* child_add(UINodeType _node_type);
-    void child_delete(UINode* node_to_delete);
-    void delete_node_descendants();
+    // UINode* child_add();
+    // UINode* child_add(UINodeType _node_type);
+    // void child_delete(UINode* node_to_delete);
+    // void delete_node_descendants();
 
 
     UIEventReturn trigger_ui_event(UIEvent ui_event, void* data_ptr)
