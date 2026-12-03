@@ -236,8 +236,10 @@ void PianoUI::init(PianoApp* _piano_app, PixelBuffer _pixel_buffer)
     //     _label_node_1->hello_from_label();
     // }
     label_node_1 = ui.new_node(&ui.root);
-    label_node_1->data_manager.set(UINodeDataManager::Type::Label);
-    label_node_1->box = {{200, 200}, {300, 20}};
+    label_node_1->box = {{200, 200}, {700, 20}};
+    label_node_1->set_label();
+    // label_node_1->set(UINodeDataManager::Type::Label);
+    // label_node_1->set_label(""
 
     
     UINode* node_f64 = ui.new_node(&ui.root);

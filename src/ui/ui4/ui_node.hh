@@ -151,7 +151,7 @@ struct UINode
     }
     UINode(UINodeDataManager::Type _node_type)
     {
-        data_manager.set(_node_type);
+        set(_node_type);
     }
     ~UINode()
     {
@@ -230,6 +230,7 @@ struct UINode
     //     return visibility.value.bitmap;
     // }
 
+    /*  */
     void set_str(Str _str)
     {
         type = NodeType::String;
@@ -265,6 +266,62 @@ struct UINode
         }
 
     }
+
+
+    /* Sets the tag to be the correct value and initializes the memory */
+    void set(UINodeDataManager::Type _type)
+    {
+        data_manager.node_type = _type;
+        void* data_ptr = (void*)data_manager.data;
+
+        switch (data_manager.node_type)
+        {
+        case UINodeDataManager::Type::None:
+            // UINodeDataBase* base_ptr = (UINodeDataBase*) data_ptr;
+            // *base_ptr = UINodeDataBase();
+            (*(UINodeDataNone*)data_ptr) = UINodeDataNone();
+            // data_ptr = (UINodeDataBase*)(UINodeDataBase());
+            // new(data_ptr) UINodeDataBase();
+            break;
+        case UINodeDataManager::Type::Label:
+            (*(UINodeDataLabel*)data_ptr) = UINodeDataLabel();
+            break;
+
+        default:
+            break;
+        }
+    }
+
+
+    void unset()
+    {
+        void* data_ptr = (void*)data_manager.data;
+
+        switch (data_manager.node_type)
+        {
+        case UINodeDataManager::Type::None:
+            (*(UINodeDataNone*)data_ptr).~UINodeDataNone();
+            break;
+        case UINodeDataManager::Type::Label:
+            (*(UINodeDataLabel*)data_ptr).~UINodeDataLabel();
+            break;
+
+        default:
+            break;
+        }
+
+        data_manager.node_type = UINodeDataManager::Type::None;
+    }
+
+    void set_label(Str str = "label")
+    {
+        set(UINodeDataManager::Type::Label);
+        UINodeDataLabel& label = data_manager.get_label();
+        label.str = str;
+        set_str(str);
+        event_callback = UI_CALLBACK_CAST ui_node_data_label_callback;
+    }
+
 };
 
 // enum class UINodeType

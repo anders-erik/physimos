@@ -129,7 +129,7 @@ void UI::process_hid_input(HID::Input hid_input, void* _data)
         // Try to click new target
         if(new_click_target != nullptr)
         {
-            Print::ln("clicked on no-null click target");
+            // Print::ln("clicked on no-null click target");
             UIEventReturn return_value = new_click_target->trigger_ui_event(ui_event, _data);
 
             if(return_value.type == UIEventReturn::node_keyboard_grab)
