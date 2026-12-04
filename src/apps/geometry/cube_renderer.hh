@@ -33,12 +33,18 @@ struct RendererCube
         glClear(GL_COLOR_BUFFER_BIT);
 
         // CUBE
+        // glEnableVertexAttribArray(buffer_cube.vao);
+        glBindVertexArray(buffer_cube.vao);
+
+
         program_cube.use();
         program_cube.set_view_matrix(camera.get_view_matrix());
         program_cube.set_projection_matrix(camera.projection.matrix());
 
-        glEnableVertexAttribArray(buffer_cube.vao);
-        OpenGL::print_opengl_error();
+        // glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, buffer_cube.ebo);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+
+
 
         glPolygonMode (GL_FRONT_AND_BACK, GL_LINE);
         // glPolygonMode (GL_FRONT_AND_BACK, GL_FILL);
@@ -50,7 +56,10 @@ struct RendererCube
         // glDrawElements( GL_TRIANGLES, 12, GL_UNSIGNED_INT, (const void *)0);
         glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_INT, (const void *)0);
 
-        OpenGL::print_opengl_error();
+
+        // glBindVertexArray(0);
+
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
     }
 
     void destroy()

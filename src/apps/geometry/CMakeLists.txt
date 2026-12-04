@@ -13,6 +13,7 @@ target_link_libraries(main_geometry
     math
     WL
     WL-egl
+    ui4
 
     geometry_camera
 )

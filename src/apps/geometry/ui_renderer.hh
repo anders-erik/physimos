@@ -1,14 +1,116 @@
 #pragma once
 
+#include "ui/ui4/ui.hh"
 #include "opengl.hh"
 
 
-struct UIProgram : public OpenGL::Program
+struct ProgramUI : public OpenGL::Program
 {
-    
+    OpenGL::Uniform<f2> camera_pos {"camera_pos"};
+    OpenGL::Uniform<f2> camera_size {"camera_size"};
+    OpenGL::Uniform<m4f4> camera_mat {"camera_mat"};
+
+    void cinit()
+    {
+        glUseProgram(id);
+
+        camera_pos.location = glGetUniformLocation(id, camera_pos.name);
+        camera_size.location = glGetUniformLocation(id, camera_size.name);
+        camera_mat.location = glGetUniformLocation(id, camera_mat.name);
+    }
+
+    void set_camera_pos(f2 _camera_pos)
+    {
+        glUseProgram(id);
+        glUniform2f(camera_pos.location, _camera_pos.x, _camera_pos.y);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+    }
+
+    void set_camera_size(f2 _camera_size)
+    {
+        glUseProgram(id);
+        glUniform2f(camera_size.location, _camera_size.x, _camera_size.y);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+    }
+
+    void set_camera_mat(m4f4 _camera_mat)
+    {
+        glUseProgram(id);
+        glUniformMatrix4fv(camera_mat.location, 1, GL_TRUE, _camera_mat.pointer_const());
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+    }
 };
 
-struct UIRenderer
-{
 
+struct CameraUI
+{
+    f2 pos = {0.0f, 0.0f};
+    f2 size = {1.0f, 1.0f};
+
+    m4f4 get_matrix()
+    {
+        m4f4 matrix = m4f4();
+
+        matrix.x.w = -pos.x;
+        matrix.y.w = -pos.y;
+
+        matrix.x.x = size.x;
+        matrix.y.y = size.y;
+
+        return matrix;
+    }
+};
+
+struct RendererUI
+{
+    ProgramUI program;
+    OpenGL::Buffer buffer;
+
+    CameraUI camera_ui;
+
+    void init(UI& ui)
+    {
+        program.init("ui");
+        program.cinit();
+
+        Mesh root_mesh = Mesh::create_unit_square();
+        // mesh.create_unit_square();
+        root_mesh.scale_x(ui.root.box.size.x);
+        root_mesh.scale_y(ui.root.box.size.y);
+        buffer.init(root_mesh);
+
+        camera_ui.pos.x = -0.1;
+        camera_ui.pos.y = -0.1;
+        camera_ui.size.x = ui.root.box.size.x * 1.1;
+        camera_ui.size.y = ui.root.box.size.y * 1.1;
+        // camera_ui.size.x = 0.001;
+        // camera_ui.size.y = 0.001;
+        // camera_ui.size.x = ui.root.box.size.x;
+        // camera_ui.size.y = ui.root.box.size.y;
+
+        program.set_camera_pos(camera_ui.pos);
+        program.set_camera_size(camera_ui.size);
+        program.set_camera_mat(camera_ui.get_matrix());
+    }
+
+    void draw()
+    {
+        program.use();
+
+        // glEnableVertexAttribArray(buffer.vao);
+        glBindVertexArray(buffer.vao);
+        // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+
+        // glPolygonMode (GL_FRONT_AND_BACK, GL_LINE);
+        glPolygonMode (GL_FRONT_AND_BACK, GL_FILL);
+
+        glDrawElements( GL_TRIANGLES, 6, GL_UNSIGNED_INT, (const void *)0);
+
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+    }
+
+    void destroy()
+    {
+        program.destroy();
+    }
 };

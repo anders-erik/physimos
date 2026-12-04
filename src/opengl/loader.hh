@@ -85,6 +85,11 @@
 #define GL_COLOR_BUFFER_BIT 0x00004000
 #define GL_TRIANGLES 0x0004
 
+#define GL_SRC_ALPHA 0x0302
+#define GL_ONE_MINUS_SRC_ALPHA 0x0303
+#define GL_DST_ALPHA 0x0304
+#define GL_ONE_MINUS_DST_ALPHA 0x0305
+#define GL_BLEND 0x0BE2
 
 typedef signed long int     khronos_ssize_t; // TODO: IMPORT ALL TYPES FROM 'extern/glad/KHR/khrplatform.h'
 typedef signed   long  int     khronos_intptr_t;
@@ -219,9 +224,17 @@ GL_LINKSCOPE glGetUniformLocation_T glGetUniformLocation;
 typedef void (*glUniform1f_T)(GLint location, GLfloat v0);
 GL_LINKSCOPE glUniform1f_T glUniform1f;
 
+typedef void (*glUniform2f_T)(GLint location, GLfloat v0, GLfloat v1);
+GL_LINKSCOPE glUniform2f_T glUniform2f;
+
 typedef void (*glUniformMatrix4fv_T)(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
 GL_LINKSCOPE glUniformMatrix4fv_T glUniformMatrix4fv;
 
+typedef void (*glBlendFunc_T)(GLenum sfactor, GLenum dfactor);
+GL_LINKSCOPE glBlendFunc_T glBlendFunc;
+
+typedef void (*glEnable_T)(GLenum cap);
+GL_LINKSCOPE glEnable_T glEnable;
 
 
 

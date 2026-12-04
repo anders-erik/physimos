@@ -16,6 +16,21 @@ struct Mesh
     Arr<i3> faces;
     Arr<i2> edges;
 
+    void scale_x(float _scale)
+    {
+        for(uint i = 0; i < verts.count(); i++)
+        {
+            verts[i].x = verts[i].x * _scale;
+        }
+    }
+    void scale_y(float _scale)
+    {
+        for(uint i = 0; i < verts.count(); i++)
+        {
+            verts[i].y = verts[i].y * _scale;
+        }
+    }
+
     static Mesh create_rectangle()
     {
         Mesh mesh;
@@ -36,6 +51,29 @@ struct Mesh
         mesh.edges[2] = {2, 3};
         mesh.edges[3] = {3, 0};
         mesh.edges[4] = {1, 3};
+
+        return mesh;
+    }
+
+    static Mesh create_unit_square()
+    {
+        Mesh mesh;
+
+        mesh.verts.set({}, 4);
+        mesh.verts[0] = {0.0f, 0.0f, 0.0f};
+        mesh.verts[1] = {1.0f, 0.0f, 0.0f};
+        mesh.verts[2] = {1.0f, 1.0f, 0.0f};
+        mesh.verts[3] = {0.0f, 1.0f, 0.0f};
+
+        mesh.faces.set({}, 2);
+        mesh.faces[0] = {0, 1, 2};
+        mesh.faces[1] = {0, 2, 3};
+
+        mesh.edges.set({}, 4);
+        mesh.edges[0] = {0, 1};
+        mesh.edges[1] = {1, 2};
+        mesh.edges[2] = {2, 3};
+        mesh.edges[3] = {3, 0};
 
         return mesh;
     }

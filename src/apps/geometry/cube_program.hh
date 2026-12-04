@@ -1,5 +1,6 @@
 #pragma once
 
+#include "lib/debug.hh"
 #include "opengl.hh"
 
 struct ProgramCube : public OpenGL::Program
@@ -30,7 +31,7 @@ struct ProgramCube : public OpenGL::Program
         set_projection_matrix(m4f4{});
         // glUniformMatrix4fv(projection_matrix.location, 1, GL_FALSE, projection_matrix.value.pointer_const());
 
-        OpenGL::print_opengl_error();
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
     }
 
     void set_color(float _color)

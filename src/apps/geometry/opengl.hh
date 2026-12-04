@@ -1,5 +1,6 @@
 #pragma once
 
+#include "lib/debug.hh"
 #include "lib/io.hh"
 
 #include "opengl/loader.hh"
@@ -94,7 +95,7 @@ struct Program
         glAttachShader(id, fragment_shader.id);
         glLinkProgram(id);
 
-        OpenGL::print_opengl_error();
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         return *this;
     }
@@ -123,9 +124,9 @@ struct Buffer
         Element,    // GL_ELEMENT_ARRAY_BUFFER
     } type;
 
-    GLuint id = 0;
-    GLuint ebo = 0;
     GLuint vao = 0;
+    GLuint vbo = 0;
+    GLuint ebo = 0;
 
     bool edited = false;
 
@@ -133,36 +134,24 @@ struct Buffer
     Buffer* init(Mesh& mesh)
     {
         glGenVertexArrays(1, &vao);
-        glBindVertexArray(vao);
-
-
-        glGenBuffers(1, &id);
-        glBindBuffer(GL_ARRAY_BUFFER, id);
-        glBufferData(GL_ARRAY_BUFFER, mesh.verts.count_byte(), (const void*)mesh.verts.data(), GL_STATIC_DRAW);
+        glGenBuffers(1, &vbo);
+        glGenBuffers(1, &ebo);
 
         
-        OpenGL::print_opengl_error();
+        glBindVertexArray(vao);
 
+        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBufferData(GL_ARRAY_BUFFER, mesh.verts.count_byte(), (const void*)mesh.verts.data(), GL_STATIC_DRAW);
 
-        // float verts[9] = {
-        //     0.0f,  1.0f, 0.0f, // top center
-        //     -1.0f, -1.0f, 0.0f, // bottom left
-        //     1.0f, -1.0f, 0.0f  // bottom right
-        // };
-
-        // glBufferData(GL_ARRAY_BUFFER, data_size, verts, GL_STATIC_DRAW);
-        // glBufferSubData(GL_ARRAY_BUFFER, 6 * sizeof(float), sizeof(new_last_vert), new_last_vert);
-        // glBufferSubData(GL_ARRAY_BUFFER, 6 * sizeof(float), sizeof(new_last_vert), new_last_vert);
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0* sizeof(float)));
-        glEnableVertexAttribArray(0);
-        // glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(3* sizeof(float)));
-        // glEnableVertexAttribArray(1);
-
-        glGenBuffers(1, &ebo);
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
         glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.faces.count_byte(), (const void*)mesh.faces.data(), GL_STATIC_DRAW);
 
-        // glBindBuffer(GL_ARRAY_BUFFER, id);
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0* sizeof(float)));
+        glEnableVertexAttribArray(0);
+        
+        // glBindVertexArray(0);
+
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         return this;
     }
@@ -170,7 +159,7 @@ struct Buffer
 
     void destroy()
     {
-        glDeleteBuffers(1, &id);
+        glDeleteBuffers(1, &vbo);
     }
 };
 

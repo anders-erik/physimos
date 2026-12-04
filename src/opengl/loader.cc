@@ -91,12 +91,16 @@ void load_opengl(getProcAddress_T getProcAddress)
     glClearColor  = (glClearColor_T)getProcAddress("glClearColor");
     glClear  = (glClear_T)getProcAddress("glClear");
 
+    glBlendFunc = (glBlendFunc_T)getProcAddress("glBlendFunc");
+    glEnable = (glEnable_T)getProcAddress("glEnable");
+
     glDrawArrays  = (glDrawArrays_T)getProcAddress("glDrawArrays");
     glDrawElements = (glDrawElements_T)getProcAddress("glDrawElements");
     glPolygonMode = (glPolygonMode_T)getProcAddress("glPolygonMode");
 
     glGetUniformLocation = (glGetUniformLocation_T)getProcAddress("glGetUniformLocation");
     glUniform1f = (glUniform1f_T)getProcAddress("glUniform1f");
+    glUniform2f = (glUniform2f_T)getProcAddress("glUniform2f");
     glUniformMatrix4fv = (glUniformMatrix4fv_T)getProcAddress("glUniformMatrix4fv");
     
     

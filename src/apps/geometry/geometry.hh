@@ -6,11 +6,14 @@
 #include "lib/assert.hh"
 #include "lib/io.hh"
 
+#include "ui/ui4/ui.hh"
+
 #include "geo_camera.hh"
 #include "mesh.hh"
 
 #include "ui_renderer.hh"
 #include "cube_renderer.hh"
+
 
 
 
@@ -20,25 +23,40 @@ struct Geometry
     GeoCamera camera;
     i32 render_counter = 0;
 
-    RendererCube renderer;
+    UI ui;
+    
+
+    RendererCube renderer_cube;
+    RendererUI renderer_ui;
 
     void init(int width, int height)
     {
         camera.init(width, height);
         mesh = Mesh::create_cube();
+        // mesh.scale_x(0.1f);
 
-        renderer.init(width, height);
-        renderer.set_mesh(mesh);
+        ui.root.box = {{0, 0}, {width, height}};
+        renderer_ui.init(ui);
+
+        renderer_cube.init(width, height);
+        renderer_cube.set_mesh(mesh);
     }
 
     void draw(float _time_s)
     {
-        renderer.draw(camera, _time_s);
+        // glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glBlendFunc(GL_DST_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glEnable( GL_BLEND );
+
+        renderer_cube.draw(camera, _time_s);
+        renderer_ui.draw();
+
         render_counter++;
     }
 
     void destroy()
     {
-        renderer.destroy();
+        renderer_cube.destroy();
+        renderer_ui.destroy();
     }
 };
