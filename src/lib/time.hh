@@ -7,14 +7,10 @@
 #include "lib/clock.hh"
 #include "print.hh"
 
-struct Time
+namespace Time
 {
-    static constexpr void print_current_time()
-    {
-        // std::chrono::system_clock::time_point tp = std::chrono::system_clock::now();
-        // Print::ln(Str::UI(tp));
-    }
 
+uint64_t get_unix_epoch_ms();
 
 };
 

@@ -254,3 +254,18 @@ struct PerformanceClock : public Clock
     }
 
 };
+
+
+
+
+/* Clock-related functionality for rendering apps */
+struct ClockApp
+{
+    Clock clock;
+    size_t render_count = 0;
+    
+    void tick()
+    {
+        
+    }
+};

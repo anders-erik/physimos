@@ -1,5 +1,6 @@
 #pragma once
 
+#include "lib/io.hh"
 
 #include "opengl/loader.hh"
 #include "opengl/util.hh"
@@ -59,9 +60,11 @@ struct Program
     VertexShader vertex_shader;
     FragmentShader fragment_shader;
 
-    void init(Str vertex_shader_source, Str fragment_shader_source)
+    Program& init(Str vertex_shader_source, Str fragment_shader_source)
     {
         id = glCreateProgram();
+
+
 
         vertex_shader.init(vertex_shader_source);
         fragment_shader.init(fragment_shader_source);
@@ -69,8 +72,37 @@ struct Program
         glAttachShader(id, vertex_shader.id);
         glAttachShader(id, fragment_shader.id);
         glLinkProgram(id);
+
+        return *this;
     }
 
+    Program& init(Str program_name)
+    {
+        id = glCreateProgram();
+
+        Str shader_path_base = Str{"src/opengl/shaders/geometry/"} + program_name;
+
+        Str vertex_shader_path = shader_path_base + Str{".vert"};
+        Str vertex_shader_source = IO::cat(vertex_shader_path);
+        vertex_shader.init(vertex_shader_source);
+
+        Str fragment_shader_path = shader_path_base + Str{".frag"};
+        Str fragment_shader_source = IO::cat(fragment_shader_path);
+        fragment_shader.init(fragment_shader_source);
+
+        glAttachShader(id, vertex_shader.id);
+        glAttachShader(id, fragment_shader.id);
+        glLinkProgram(id);
+
+        OpenGL::print_opengl_error();
+
+        return *this;
+    }
+    
+    void use()
+    {
+        glUseProgram(id);
+    }
 
     void destroy()
     {
@@ -96,57 +128,6 @@ struct Buffer
     GLuint vao = 0;
 
     bool edited = false;
-
-    float new_last_vert[3] = {
-        1.0f, -0.5f, 0.0f  // new bottom right
-    };
-
-
-    Buffer* init(float* data, int data_size)
-    {
-        glGenVertexArrays(1, &vao);
-        glBindVertexArray(vao);
-        glEnableVertexAttribArray(0);
-
-        glDeleteBuffers(1, &id);
-
-        if(false)
-        {
-            if(!glIsBuffer(id))
-                Print::ln("1. buffer.id not yet a valid buffer");
-            glGenBuffers(1, &id);
-            if(!glIsBuffer(id))
-                Print::ln("2. buffer.id still not a valid buffer");
-            glBindBuffer(GL_ARRAY_BUFFER, id);
-            if(glIsBuffer(id))
-                Print::ln("3. buffer.id is a valid buffer");
-            glBindBuffer(GL_ARRAY_BUFFER, 0);
-            if(glIsBuffer(id))
-                Print::ln("4. buffer.id is still a valid buffer");
-        }
-
-        glGenBuffers(1, &id);
-        glBindBuffer(GL_ARRAY_BUFFER, id);
-
-        OpenGL::print_opengl_error();
-
-
-        // float verts[9] = {
-        //     0.0f,  1.0f, 0.0f, // top center
-        //     -1.0f, -1.0f, 0.0f, // bottom left
-        //     1.0f, -1.0f, 0.0f  // bottom right
-        // };
-
-        // glBufferData(GL_ARRAY_BUFFER, data_size, verts, GL_STATIC_DRAW);
-        glBufferData(GL_ARRAY_BUFFER, data_size, (const void *)data, GL_STATIC_DRAW);
-        // glBufferSubData(GL_ARRAY_BUFFER, 6 * sizeof(float), sizeof(new_last_vert), new_last_vert);
-        // glBufferSubData(GL_ARRAY_BUFFER, 6 * sizeof(float), sizeof(new_last_vert), new_last_vert);
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), NULL);
-        // glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(float), NULL);
-        
-
-        return this;
-    }
 
 
     Buffer* init(Mesh& mesh)
@@ -176,7 +157,7 @@ struct Buffer
         glEnableVertexAttribArray(0);
         // glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(3* sizeof(float)));
         // glEnableVertexAttribArray(1);
-        
+
         glGenBuffers(1, &ebo);
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
         glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.faces.count_byte(), (const void*)mesh.faces.data(), GL_STATIC_DRAW);
@@ -186,21 +167,6 @@ struct Buffer
         return this;
     }
 
-    void draw()
-    {
-        glEnableVertexAttribArray(vao);
-        OpenGL::print_opengl_error();
-
-        glPolygonMode (GL_FRONT_AND_BACK, GL_LINE);
-        // glPolygonMode (GL_FRONT_AND_BACK, GL_FILL);
-
-        // glDrawArrays(GL_TRIANGLES, 0, 6);
-        // glDrawArrays(GL_LINES, 0, 6);
-        // glDrawElements(GL_TRIANGLES, 2, GL_UNSIGNED_INT, (const void *)0);
-        // glDrawElements( GL_TRIANGLES, 6, GL_UNSIGNED_INT, (const void *)0);
-        // glDrawElements( GL_TRIANGLES, 12, GL_UNSIGNED_INT, (const void *)0);
-        glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_INT, (const void *)0);
-    }
 
     void destroy()
     {

@@ -3,21 +3,18 @@
 #include "lib/arr.hh"
 
 
+/* Mesh rendering context */
+struct MeshRender
+{
+    float color = 0.4f;
+    bool wireframe = false;
+};
 
 struct Mesh
 {
     Arr<f3> verts;
     Arr<i3> faces;
     Arr<i2> edges;
-
-    float color = 0.4f;
-    bool wireframe = false;
-
-
-    void init()
-    {
-    }
-
 
     static Mesh create_rectangle()
     {

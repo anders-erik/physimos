@@ -13,6 +13,7 @@ add_library(lib
     result.cc
     str.cc
     string.cc
+    time.cc
     toml.cc
 
     fs/linux.cc

@@ -30,14 +30,16 @@ int main()
     Wayland wayland;
     wayland.init({  .width = 800, 
                     .height = 600, 
-                    .rendering_type = WaylandRenderingType::OpenGL, 
                     // .rendering_type = WaylandRenderingType::SWR,
+                    .rendering_type = WaylandRenderingType::OpenGL, 
                     .window_title = "Main Geometry"                 });
 
     struct wl_callback *cb;
 
     SWR::Renderer swrenderer;
     Geometry geometry;
+    UIRenderer ui_renderer;
+
 
     UI4::Root ui4root;
 
@@ -67,7 +69,7 @@ int main()
         wl_callback_add_listener(cb, &wayland.surfaces.opengl.callback_listener, &wayland);
 
         OpenGL::print_opengl_error();
-        OpenGL::set_viewport_size(wayland.surfaces.opengl.egl.width, wayland.surfaces.opengl.egl.height);
+        // OpenGL::set_viewport_size(wayland.surfaces.opengl.egl.width, wayland.surfaces.opengl.egl.height);
         OpenGL::print_opengl_error();
 
         
@@ -216,7 +218,7 @@ int main()
         }
         else if(wayland.surfaces.render_type == WaylandRenderingType::OpenGL)
         {
-            geometry.set_time_s(current_time_s);
+            geometry.renderer.program_cube.set_time_s(current_time_s);
             geometry.draw(clock.get_start_epoch_s());
             wayland.surfaces.opengl.egl.swap_buffers();
         }
