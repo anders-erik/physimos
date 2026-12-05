@@ -4,7 +4,16 @@
 #include "math/const.hh"
 #include "vecmat.hh"
 
-
+f2::f2(i2 _i2)
+{
+    x = (float) _i2.x;
+    y = (float) _i2.y;
+}
+f2::f2(d2 _d2)
+{
+    x = (float) _d2.x;
+    y = (float) _d2.y;
+}
 
 f2& f2::operator+=(const f2& rhs){
     this->x += rhs.x;

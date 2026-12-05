@@ -10,6 +10,8 @@ struct MeshRender
     bool wireframe = false;
 };
 
+
+
 struct Mesh
 {
     Arr<f3> verts;
@@ -28,6 +30,21 @@ struct Mesh
         for(uint i = 0; i < verts.count(); i++)
         {
             verts[i].y = verts[i].y * _scale;
+        }
+    }
+
+    void shift_x(float dx)
+    {
+        for(uint i = 0; i < verts.count(); i++)
+        {
+            verts[i].x = verts[i].x + dx;
+        }
+    }
+    void shift_y(float dy)
+    {
+        for(uint i = 0; i < verts.count(); i++)
+        {
+            verts[i].y = verts[i].y + dy;
         }
     }
 
@@ -74,6 +91,18 @@ struct Mesh
         mesh.edges[1] = {1, 2};
         mesh.edges[2] = {2, 3};
         mesh.edges[3] = {3, 0};
+
+        return mesh;
+    }
+
+    static Mesh create_2D_box(f2 size, f2 pos)
+    {
+        Mesh mesh = create_unit_square();
+
+        mesh.scale_x(size.x);
+        mesh.scale_y(size.y);
+        mesh.shift_x(pos.x);
+        mesh.shift_y(pos.y);
 
         return mesh;
     }
@@ -136,4 +165,4 @@ struct Mesh
     }
 };
 
-
+typedef Arr<Mesh> Meshes;

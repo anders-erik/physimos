@@ -73,20 +73,27 @@ struct RendererUI
         program.init("ui");
         program.cinit();
 
-        Mesh root_mesh = Mesh::create_unit_square();
+
+        // Mesh root_mesh = Mesh::create_unit_square();
         // mesh.create_unit_square();
-        root_mesh.scale_x(ui.root.box.size.x);
-        root_mesh.scale_y(ui.root.box.size.y);
+        // root_mesh.scale_x(ui.root.box.size.x);
+        // root_mesh.scale_y(ui.root.box.size.y);
+        // Mesh root_mesh = Mesh::create_2D_box({ui.root.box.size.x, ui.root.box.size.y}, {ui.root.box.pos.x, ui.root.box.pos.y});
+        Mesh root_mesh = Mesh::create_2D_box(ui.root.box.size, ui.root.box.pos);
         buffer.init(root_mesh);
 
-        camera_ui.pos.x = -0.1;
-        camera_ui.pos.y = -0.1;
-        camera_ui.size.x = ui.root.box.size.x * 1.1;
-        camera_ui.size.y = ui.root.box.size.y * 1.1;
+        // camera_ui.pos.x = 0.0;
+        // camera_ui.pos.y = 0.0;
+        camera_ui.pos.x = -10.0;
+        camera_ui.pos.y = -10.0;
+        // camera_ui.size.x = ui.root.box.size.x * 1.01;
+        // camera_ui.size.y = ui.root.box.size.y * 1.01;
         // camera_ui.size.x = 0.001;
         // camera_ui.size.y = 0.001;
-        // camera_ui.size.x = ui.root.box.size.x;
-        // camera_ui.size.y = ui.root.box.size.y;
+        // camera_ui.size.x = 4.0;
+        // camera_ui.size.y = 4.0;
+        camera_ui.size.x = ui.root.box.size.x * 1.2;
+        camera_ui.size.y = ui.root.box.size.y * 1.2;
 
         program.set_camera_pos(camera_ui.pos);
         program.set_camera_size(camera_ui.size);
@@ -104,7 +111,8 @@ struct RendererUI
         // glPolygonMode (GL_FRONT_AND_BACK, GL_LINE);
         glPolygonMode (GL_FRONT_AND_BACK, GL_FILL);
 
-        glDrawElements( GL_TRIANGLES, 6, GL_UNSIGNED_INT, (const void *)0);
+        glDrawElements( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0);
+        // Print::ln(Str::UI(buffer.element_count));
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
     }

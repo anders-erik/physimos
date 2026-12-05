@@ -128,6 +128,8 @@ struct Buffer
     GLuint vbo = 0;
     GLuint ebo = 0;
 
+    uint element_count = 0;
+
     bool edited = false;
 
 
@@ -137,7 +139,6 @@ struct Buffer
         glGenBuffers(1, &vbo);
         glGenBuffers(1, &ebo);
 
-        
         glBindVertexArray(vao);
 
         glBindBuffer(GL_ARRAY_BUFFER, vbo);
@@ -145,6 +146,7 @@ struct Buffer
 
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
         glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.faces.count_byte(), (const void*)mesh.faces.data(), GL_STATIC_DRAW);
+        element_count = mesh.faces.count() * 3;
 
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0* sizeof(float)));
         glEnableVertexAttribArray(0);

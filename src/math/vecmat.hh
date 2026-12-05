@@ -108,7 +108,10 @@ struct f2
     f2(float xyz) : x {xyz}, y {xyz} {}; 
 
     f2(double x, double y) : x { (float)x}, y {(float)y} {}; 
-    f2(int x, int y) : x { (float)x}, y {(float)y} {}; 
+    f2(int x, int y) : x { (float)x}, y {(float)y} {};
+
+    f2(i2 _i2);
+    f2(d2 _d2);
 
     f2& operator+=(const f2& rhs);
     f2& operator-=(const f2& rhs);

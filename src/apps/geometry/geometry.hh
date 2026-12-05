@@ -24,7 +24,6 @@ struct Geometry
     i32 render_counter = 0;
 
     UI ui;
-    
 
     RendererCube renderer_cube;
     RendererUI renderer_ui;
