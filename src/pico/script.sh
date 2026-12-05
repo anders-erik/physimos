@@ -41,12 +41,31 @@ function upload_pico_main()
 {
     cd ./src/pico/pico_sdk
     cp ./build/main_pico_sdk.uf2 /media/$USER/RPI-RP2/
+    # cp ./build/main_pico_sdk.uf2 /media/$USER/RP2350/
 }
 
-
+function build_pico_keyboard()
+{
+    cd ./src/pico/pico_sdk
+    cmake -S . -B build 
+    cmake --build build
+    echo "Pico Build complete."
+    cd -
+}
+function upload_pico_keyboard()
+{
+    cd ./src/pico/pico_sdk
+    cp ./build/main_pico_keyboard.uf2 /media/$USER/RP2350/
+}
 
 # download_picotool
 # get_pico_sdk
 # install_pico_stuff
-build_pico_main
-upload_pico_main
+
+# build_pico_main
+# upload_pico_main
+
+build_pico_keyboard
+upload_pico_keyboard
+
+

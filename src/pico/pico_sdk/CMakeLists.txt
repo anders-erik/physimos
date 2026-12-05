@@ -1,5 +1,7 @@
 
 
+set(PICO_PLATFORM rp2350) # This needs to be enabled, then rebuilt, for pico2s!
+
 # CHATGPT PICO
 
 cmake_minimum_required(VERSION 3.13)
@@ -39,4 +41,39 @@ pico_enable_stdio_usb(main_pico_sdk 0)
 pico_enable_stdio_uart(main_pico_sdk 0)
 
 pico_add_extra_outputs(main_pico_sdk)
+
+
+
+
+
+
+
+add_executable(main_pico_keyboard
+    main_pico_keyboard.cc
+    usb_descriptors.c
+)
+
+# target_include_directories(main_pico_sdk
+#     ${CMAKE_CURRENT_LIST_DIR}/pico-sdk/lib/tinyusb/src
+# )
+target_link_libraries(main_pico_keyboard 
+    pico_stdlib
+    hardware_pwm
+    tinyusb_device
+    hardware_spi
+)
+
+# tusb_config.h lives next to this CMakeLists.txt; tinyusb includes it with
+# quotes relative to its own source directory, so it must be on the include path.
+target_include_directories(main_pico_keyboard PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}
+    ${CMAKE_CURRENT_LIST_DIR}/pico-sdk/src/rp2_common/hardware_pwm/include # Enable PWM on pins
+)
+
+# Disabled: pico's canned USB-CDC stdio driver would conflict with our own
+# raw TinyUSB HID device (both would try to own the USB stack/descriptors).
+pico_enable_stdio_usb(main_pico_keyboard 0)
+pico_enable_stdio_uart(main_pico_keyboard 0)
+
+pico_add_extra_outputs(main_pico_keyboard)
 
