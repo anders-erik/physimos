@@ -1,6 +1,14 @@
 #version 330 core
 
+struct UIContext
+{
+    vec2 pos;
+    vec2 size;
+    int color;
+};
+
 layout(location = 0) in vec3 pos_a;
+// layout(location = 0) in UIContext context;
 // layout(location = 1) in float aColor;
 
 uniform vec2 camera_pos;
@@ -8,6 +16,7 @@ uniform vec2 camera_size;
 
 uniform mat4 camera_mat;
 
+uniform UIContext contexts[100];
 
 vec3 position_transform(vec3 vert_pos, vec2 cam_pos, vec2 cam_size)
 {
@@ -24,6 +33,10 @@ vec3 position_transform(vec3 vert_pos, vec2 cam_pos, vec2 cam_size)
 void main()
 {
     vec3 pos = position_transform(pos_a, camera_pos, camera_size);
+
+    UIContext context = contexts[gl_InstanceID];
+
+    // int index = gl_InstanceID;
 
     // vec2 camera_pos_with_offset = vec2(camera_pos[0], camera_pos[1]);
     // // mat4 view =

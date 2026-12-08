@@ -206,6 +206,9 @@ GL_LINKSCOPE glDrawArrays_T glDrawArrays;
 typedef void (*glDrawElements_T)(GLenum mode, GLsizei count, GLenum type, const void * indices);
 GL_LINKSCOPE glDrawElements_T glDrawElements;
 
+typedef void (*glDrawElementsInstanced_T)(GLenum mode, GLsizei count, GLenum type, const void * indices, GLsizei instancecount);
+GL_LINKSCOPE glDrawElementsInstanced_T glDrawElementsInstanced;
+
 
 typedef void (*glPolygonMode_T)(GLenum face, GLenum mode);
 GL_LINKSCOPE glPolygonMode_T glPolygonMode;

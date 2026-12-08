@@ -104,14 +104,18 @@ struct RendererUI
     {
         program.use();
 
-        // glEnableVertexAttribArray(buffer.vao);
+        // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+
+        // // glEnableVertexAttribArray(buffer.vao);
         glBindVertexArray(buffer.vao);
         // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         // glPolygonMode (GL_FRONT_AND_BACK, GL_LINE);
         glPolygonMode (GL_FRONT_AND_BACK, GL_FILL);
+        // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
-        glDrawElements( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0);
+        // glDrawElements( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0);
+        glDrawElementsInstanced( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0, 1);
         // Print::ln(Str::UI(buffer.element_count));
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);

@@ -65,8 +65,6 @@ struct Program
     {
         id = glCreateProgram();
 
-
-
         vertex_shader.init(vertex_shader_source);
         fragment_shader.init(fragment_shader_source);
 
@@ -81,19 +79,28 @@ struct Program
     {
         id = glCreateProgram();
 
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+
         Str shader_path_base = Str{"src/opengl/shaders/geometry/"} + program_name;
 
         Str vertex_shader_path = shader_path_base + Str{".vert"};
         Str vertex_shader_source = IO::cat(vertex_shader_path);
         vertex_shader.init(vertex_shader_source);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         Str fragment_shader_path = shader_path_base + Str{".frag"};
         Str fragment_shader_source = IO::cat(fragment_shader_path);
         fragment_shader.init(fragment_shader_source);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         glAttachShader(id, vertex_shader.id);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
         glAttachShader(id, fragment_shader.id);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
         glLinkProgram(id);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+        glUseProgram(id);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
