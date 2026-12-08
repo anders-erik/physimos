@@ -6,11 +6,12 @@
 
 struct UIBox
 {
-    d2 pos; // position
-    d2 size; // size
+    f2 pos; // position
+    f2 size; // size
 
     UIBox() {}
     UIBox(d2 _pos, d2 _size) : pos {_pos}, size {_size} {}
+    // UIBox(f2 _pos, f2 _size) : pos {_pos}, size {_size} {}
 
     bool contains(d2 _p)
     {

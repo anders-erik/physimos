@@ -8,7 +8,8 @@ struct UIContext
 };
 
 layout(location = 0) in vec3 pos_a;
-// layout(location = 0) in UIContext context;
+layout(location = 1) in vec4 pos_size_i;
+// layout(location = 1) in UIContext context;
 // layout(location = 1) in float aColor;
 
 uniform vec2 camera_pos;
@@ -32,7 +33,19 @@ vec3 position_transform(vec3 vert_pos, vec2 cam_pos, vec2 cam_size)
 
 void main()
 {
-    vec3 pos = position_transform(pos_a, camera_pos, camera_size);
+    vec2 pos_i = vec2(pos_size_i.x, pos_size_i.y);
+    // vec2 pos_i = vec2(pos_size_i.z, pos_size_i.w);
+    // vec2 pos_i = vec2(200, 200);
+    // vec2 size_i = vec2(pos_size_i.w, pos_size_i.z);
+
+
+    vec3 pos_box_shift = pos_a;
+    pos_box_shift.x += pos_i.x;
+    pos_box_shift.y += pos_i.y;
+
+    // vec3 pos = position_transform(pos_a, camera_pos, camera_size);
+    vec3 pos = position_transform(pos_box_shift, camera_pos, camera_size);
+
 
     UIContext context = contexts[gl_InstanceID];
 

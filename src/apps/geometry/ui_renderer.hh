@@ -64,9 +64,15 @@ struct CameraUI
 struct RendererUI
 {
     ProgramUI program;
-    OpenGL::Buffer buffer;
 
     CameraUI camera_ui;
+
+    // OpenGL::Buffer buffer;
+    GLuint vao = 0;
+    GLuint vbo = 0;
+    GLuint ebo = 0;
+    GLuint vbo_pos_size = 0;
+    uint element_count = 0;
 
     void init(UI& ui)
     {
@@ -80,7 +86,43 @@ struct RendererUI
         // root_mesh.scale_y(ui.root.box.size.y);
         // Mesh root_mesh = Mesh::create_2D_box({ui.root.box.size.x, ui.root.box.size.y}, {ui.root.box.pos.x, ui.root.box.pos.y});
         Mesh root_mesh = Mesh::create_2D_box(ui.root.box.size, ui.root.box.pos);
-        buffer.init(root_mesh);
+        // buffer.init(root_mesh);
+
+        Arr<UIBox> ui_boxes;
+        UIBox test_ui_box {{200.0f, 200.0f}, {0.0f, 0.0f}};
+        ui_boxes.push_back(test_ui_box);
+        // ui_boxes.push_back(ui.root.box);
+
+
+        glGenVertexArrays(1, &vao);
+        glGenBuffers(1, &vbo);
+        glGenBuffers(1, &vbo_pos_size);
+        glGenBuffers(1, &ebo);
+
+        glBindVertexArray(vao);
+
+        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBufferData(GL_ARRAY_BUFFER, root_mesh.verts.count_byte(), (const void*)root_mesh.verts.data(), GL_STATIC_DRAW);
+
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, root_mesh.faces.count_byte(), (const void*)root_mesh.faces.data(), GL_STATIC_DRAW);
+        element_count = root_mesh.faces.count() * 3;
+
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0* sizeof(float)));
+        glEnableVertexAttribArray(0);
+
+
+        glBindBuffer(GL_ARRAY_BUFFER, vbo_pos_size);
+        glBufferData(GL_ARRAY_BUFFER, ui_boxes.count_byte(), (const void*)ui_boxes.data(), GL_STATIC_DRAW);
+
+        glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(0* sizeof(float)));
+        glEnableVertexAttribArray(1);
+        glVertexAttribDivisor(1, 1);
+
+        
+        // glBindVertexArray(0);
+
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         // camera_ui.pos.x = 0.0;
         // camera_ui.pos.y = 0.0;
@@ -107,7 +149,7 @@ struct RendererUI
         // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         // // glEnableVertexAttribArray(buffer.vao);
-        glBindVertexArray(buffer.vao);
+        glBindVertexArray(vao);
         // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         // glPolygonMode (GL_FRONT_AND_BACK, GL_LINE);
@@ -115,7 +157,7 @@ struct RendererUI
         // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         // glDrawElements( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0);
-        glDrawElementsInstanced( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0, 1);
+        glDrawElementsInstanced( GL_TRIANGLES, element_count, GL_UNSIGNED_INT, (const void *)0, 1);
         // Print::ln(Str::UI(buffer.element_count));
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);

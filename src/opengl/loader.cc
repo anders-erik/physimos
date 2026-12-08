@@ -78,11 +78,14 @@ void load_opengl(getProcAddress_T getProcAddress)
 
     glVertexAttribPointer = (glVertexAttribPointer_T)getProcAddress("glVertexAttribPointer");
     glEnableVertexAttribArray = (glEnableVertexAttribArray_T)getProcAddress("glEnableVertexAttribArray");
+    glVertexAttribDivisor = (glVertexAttribDivisor_T)getProcAddress("glVertexAttribDivisor");
 
     glCreateProgram = (glCreateProgram_T)getProcAddress("glCreateProgram");
     glCreateShader  = (glCreateShader_T)getProcAddress("glCreateShader");
     glShaderSource  = (glShaderSource_T)getProcAddress("glShaderSource");
     glCompileShader  = (glCompileShader_T)getProcAddress("glCompileShader");
+    glGetShaderiv = (glGetShaderiv_T)getProcAddress("glGetShaderiv");
+    glGetShaderInfoLog = (glGetShaderInfoLog_T)getProcAddress("glGetShaderInfoLog");
     glAttachShader  = (glAttachShader_T)getProcAddress("glAttachShader");
     glLinkProgram  = (glLinkProgram_T)getProcAddress("glLinkProgram");
     glDeleteShader  = (glDeleteShader_T)getProcAddress("glDeleteShader");

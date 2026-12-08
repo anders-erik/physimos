@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stdlib.h>
+
 #include "lib/debug.hh"
 #include "lib/io.hh"
 
@@ -25,6 +27,25 @@ struct VertexShader
         id = glCreateShader(GL_VERTEX_SHADER);
         glShaderSource(id, 1, &code_c_str, NULL);
         glCompileShader(id);
+        VertexShader::print_error();
+    }
+
+    void print_error()
+    {
+        GLint success = 0;
+        glGetShaderiv(id, GL_COMPILE_STATUS, &success);
+
+        if (!success) {
+            GLint logLength = 0;
+            glGetShaderiv(id, GL_INFO_LOG_LENGTH, &logLength);
+
+            if (logLength > 0) {
+                char *log = (char*)malloc((size_t)logLength);
+                glGetShaderInfoLog(id, logLength, NULL, log);
+                fprintf(stderr, "Shader compile error:\n%s\n", log);
+                free(log);
+            }
+        }
     }
 
     void destroy()

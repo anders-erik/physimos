@@ -56,6 +56,8 @@
 
 #define GL_VERTEX_SHADER 0x8B31
 #define GL_FRAGMENT_SHADER 0x8B30
+#define GL_COMPILE_STATUS 0x8B81
+#define GL_INFO_LOG_LENGTH 0x8B84
 
 #define GL_ARRAY_BUFFER                 0x8892      ///     Vertex attributes
 #define GL_ATOMIC_COUNTER_BUFFER        0x90ED      /// 	Atomic counter storage
@@ -166,6 +168,9 @@ GL_LINKSCOPE glVertexAttribPointer_T glVertexAttribPointer; /// @brief Specifies
 typedef void (*glEnableVertexAttribArray_T)(GLuint index);
 GL_LINKSCOPE glEnableVertexAttribArray_T glEnableVertexAttribArray; /// @brief Enables the generic vertex attribute array specified by index and uses currently bound vertex array object for the operation. @param index [GLuint] Specifies the index of the generic vertex attribute to be enabled or disabled. @return void @see https://registry.khronos.org/OpenGL-Refpages/gl4/html/glEnableVertexAttribArray.xhtml
 
+typedef void (*glVertexAttribDivisor_T)(GLuint index, GLuint divisor);
+GL_LINKSCOPE glVertexAttribDivisor_T glVertexAttribDivisor; /// @brief Enables the generic vertex attribute array specified by index and uses currently bound vertex array object for the operation. @param index [GLuint] Specifies the index of the generic vertex attribute to be enabled or disabled. @return void @see https://registry.khronos.org/OpenGL-Refpages/gl4/html/glEnableVertexAttribArray.xhtml
+
 
 typedef GLuint (*glCreateProgram_T)(void);
 GL_LINKSCOPE glCreateProgram_T glCreateProgram;
@@ -178,6 +183,12 @@ GL_LINKSCOPE glShaderSource_T glShaderSource;
 
 typedef void (*glCompileShader_T)(GLuint shader);
 GL_LINKSCOPE glCompileShader_T glCompileShader;
+
+typedef void (*glGetShaderiv_T)(GLuint shader, GLenum pname, GLint *params);
+GL_LINKSCOPE glGetShaderiv_T glGetShaderiv;
+
+typedef void (*glGetShaderInfoLog_T)(GLuint shader, GLsizei maxLength, GLsizei *length, GLchar *infoLog);
+GL_LINKSCOPE glGetShaderInfoLog_T glGetShaderInfoLog;
 
 typedef void (*glAttachShader_T)(GLuint program, GLuint shader);
 GL_LINKSCOPE glAttachShader_T glAttachShader;
