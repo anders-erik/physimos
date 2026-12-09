@@ -85,13 +85,18 @@ struct RendererUI
         // root_mesh.scale_x(ui.root.box.size.x);
         // root_mesh.scale_y(ui.root.box.size.y);
         // Mesh root_mesh = Mesh::create_2D_box({ui.root.box.size.x, ui.root.box.size.y}, {ui.root.box.pos.x, ui.root.box.pos.y});
-        Mesh root_mesh = Mesh::create_2D_box(ui.root.box.size, ui.root.box.pos);
         // buffer.init(root_mesh);
+        // Mesh root_mesh = Mesh::create_2D_box(ui.root.box.size, ui.root.box.pos);
+        // Mesh unit_square_mesh = Mesh::create_unit_square();
+
+        // Mesh mesh = Mesh::create_2D_box(ui.root.box.size, ui.root.box.pos);
+        Mesh mesh = Mesh::create_unit_square();
 
         Arr<UIBox> ui_boxes;
-        UIBox test_ui_box {{200.0f, 200.0f}, {0.0f, 0.0f}};
-        ui_boxes.push_back(test_ui_box);
-        // ui_boxes.push_back(ui.root.box);
+        UIBox test_ui_box {{0.0f, 0.0f}, {300.0f, 300.0f}};
+        // ui_boxes.push_back(test_ui_box);
+        ui_boxes.push_back(ui.root.box);
+        ui_boxes.push_back(ui.root.children[0]->box);
 
 
         glGenVertexArrays(1, &vao);
@@ -102,11 +107,11 @@ struct RendererUI
         glBindVertexArray(vao);
 
         glBindBuffer(GL_ARRAY_BUFFER, vbo);
-        glBufferData(GL_ARRAY_BUFFER, root_mesh.verts.count_byte(), (const void*)root_mesh.verts.data(), GL_STATIC_DRAW);
+        glBufferData(GL_ARRAY_BUFFER, mesh.verts.count_byte(), (const void*)mesh.verts.data(), GL_STATIC_DRAW);
 
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, root_mesh.faces.count_byte(), (const void*)root_mesh.faces.data(), GL_STATIC_DRAW);
-        element_count = root_mesh.faces.count() * 3;
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.faces.count_byte(), (const void*)mesh.faces.data(), GL_STATIC_DRAW);
+        element_count = mesh.faces.count() * 3;
 
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0* sizeof(float)));
         glEnableVertexAttribArray(0);
@@ -124,18 +129,20 @@ struct RendererUI
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
-        // camera_ui.pos.x = 0.0;
-        // camera_ui.pos.y = 0.0;
-        camera_ui.pos.x = -10.0;
-        camera_ui.pos.y = -10.0;
+        camera_ui.pos.x = 0.0;
+        camera_ui.pos.y = 0.0;
+        // camera_ui.pos.x = -10.0;
+        // camera_ui.pos.y = -10.0;
+        // camera_ui.pos.x = -1.0;
+        // camera_ui.pos.y = -1.0;
         // camera_ui.size.x = ui.root.box.size.x * 1.01;
         // camera_ui.size.y = ui.root.box.size.y * 1.01;
         // camera_ui.size.x = 0.001;
         // camera_ui.size.y = 0.001;
         // camera_ui.size.x = 4.0;
         // camera_ui.size.y = 4.0;
-        camera_ui.size.x = ui.root.box.size.x * 1.2;
-        camera_ui.size.y = ui.root.box.size.y * 1.2;
+        camera_ui.size.x = ui.root.box.size.x * 1.0;
+        camera_ui.size.y = ui.root.box.size.y * 1.0;
 
         program.set_camera_pos(camera_ui.pos);
         program.set_camera_size(camera_ui.size);
@@ -157,7 +164,7 @@ struct RendererUI
         // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         // glDrawElements( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0);
-        glDrawElementsInstanced( GL_TRIANGLES, element_count, GL_UNSIGNED_INT, (const void *)0, 1);
+        glDrawElementsInstanced( GL_TRIANGLES, element_count, GL_UNSIGNED_INT, (const void *)0, 2);
         // Print::ln(Str::UI(buffer.element_count));
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);

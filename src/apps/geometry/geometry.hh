@@ -35,6 +35,10 @@ struct Geometry
         // mesh.scale_x(0.1f);
 
         ui.root.box = {{0, 0}, {width, height}};
+
+        UINode* new_node = ui.new_node(&ui.root);
+        new_node->box = {{100, 100}, {20, 20}};
+
         renderer_ui.init(ui);
 
         renderer_cube.init(width, height);

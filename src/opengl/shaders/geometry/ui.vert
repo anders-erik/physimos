@@ -29,17 +29,19 @@ vec3 position_transform(vec3 vert_pos, vec2 cam_pos, vec2 cam_size)
 }
 
 
-
-
 void main()
 {
     vec2 pos_i = vec2(pos_size_i.x, pos_size_i.y);
+    vec2 size_i = vec2(pos_size_i.z, pos_size_i.w);
     // vec2 pos_i = vec2(pos_size_i.z, pos_size_i.w);
     // vec2 pos_i = vec2(200, 200);
-    // vec2 size_i = vec2(pos_size_i.w, pos_size_i.z);
 
+    // 
+    vec3 pos_scale = pos_a;
+    pos_scale.x *= size_i.x;
+    pos_scale.y *= size_i.y;
 
-    vec3 pos_box_shift = pos_a;
+    vec3 pos_box_shift = pos_scale;
     pos_box_shift.x += pos_i.x;
     pos_box_shift.y += pos_i.y;
 
