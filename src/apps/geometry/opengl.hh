@@ -20,17 +20,24 @@ typedef float Point3f[3];
 struct VertexShader
 {
     GLuint id = 0;
+    Str program_name;
 
-    void init(Str _code)
+    void init(Str _program_name)
     {
-        const char* code_c_str = _code.to_c_str();
+        program_name = _program_name;
+    
+        Str shader_path_base = Str{"src/opengl/shaders/geometry/"} + program_name;
+        Str vertex_shader_path = shader_path_base + Str{".vert"};
+        Str vertex_shader_source = IO::cat(vertex_shader_path);
+        const char* code_c_str = vertex_shader_source.to_c_str();
+
         id = glCreateShader(GL_VERTEX_SHADER);
         glShaderSource(id, 1, &code_c_str, NULL);
         glCompileShader(id);
-        VertexShader::print_error();
+        VertexShader::print_compile_result();
     }
 
-    void print_error()
+    void print_compile_result()
     {
         GLint success = 0;
         glGetShaderiv(id, GL_COMPILE_STATUS, &success);
@@ -46,6 +53,12 @@ struct VertexShader
                 free(log);
             }
         }
+        else
+        {
+            Print::buf("Shader compiled successfully: ");
+            Print::buf(program_name);
+            Print::ln(".vert");
+        }
     }
 
     void destroy()
@@ -58,14 +71,47 @@ struct VertexShader
 struct FragmentShader
 {
     GLuint id = 0;
+    Str program_name;
 
-    void init(Str _code)
+    void init(Str _program_name)
     {
-        const char* code_c_str = _code.to_c_str();
+        program_name = _program_name;
+        Str shader_path_base = Str{"src/opengl/shaders/geometry/"} + program_name;
+        Str fragment_shader_path = shader_path_base + Str{".frag"};
+        Str fragment_shader_source = IO::cat(fragment_shader_path);
+        const char* code_c_str = fragment_shader_source.to_c_str();
+
         id = glCreateShader(GL_FRAGMENT_SHADER);
         glShaderSource(id, 1, &code_c_str, NULL);
         glCompileShader(id);
         // return shader;
+
+        print_compile_result();
+    }
+
+
+    void print_compile_result()
+    {
+        GLint success = 0;
+        glGetShaderiv(id, GL_COMPILE_STATUS, &success);
+
+        if (!success) {
+            GLint logLength = 0;
+            glGetShaderiv(id, GL_INFO_LOG_LENGTH, &logLength);
+
+            if (logLength > 0) {
+                char *log = (char*)malloc((size_t)logLength);
+                glGetShaderInfoLog(id, logLength, NULL, log);
+                fprintf(stderr, "Shader compile error:\n%s\n", log);
+                free(log);
+            }
+        }
+        else
+        {
+            Print::buf("Shader compiled successfully: ");
+            Print::buf(program_name);
+            Print::ln(".frag");
+        }
     }
 
     void destroy()
@@ -102,16 +148,16 @@ struct Program
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
-        Str shader_path_base = Str{"src/opengl/shaders/geometry/"} + program_name;
+        // Str shader_path_base = Str{"src/opengl/shaders/geometry/"} + program_name;
 
-        Str vertex_shader_path = shader_path_base + Str{".vert"};
-        Str vertex_shader_source = IO::cat(vertex_shader_path);
-        vertex_shader.init(vertex_shader_source);
+        // Str vertex_shader_path = shader_path_base + Str{".vert"};
+        // Str vertex_shader_source = IO::cat(vertex_shader_path);
+        vertex_shader.init(program_name);
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
-        Str fragment_shader_path = shader_path_base + Str{".frag"};
-        Str fragment_shader_source = IO::cat(fragment_shader_path);
-        fragment_shader.init(fragment_shader_source);
+        // Str fragment_shader_path = shader_path_base + Str{".frag"};
+        // Str fragment_shader_source = IO::cat(fragment_shader_path);
+        fragment_shader.init(program_name);
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
         glAttachShader(id, vertex_shader.id);

@@ -72,7 +72,12 @@ struct RendererUI
     GLuint vbo = 0;
     GLuint ebo = 0;
     GLuint vbo_pos_size = 0;
+    GLuint vbo_color = 0;
     uint element_count = 0;
+
+    Arr<UIBox> ui_color_boxes;
+    Arr<PX32> ui_color_colors;
+    // Arr<UINodeVisibility> ui_node_visibilities;
 
     void init(UI& ui)
     {
@@ -92,11 +97,16 @@ struct RendererUI
         // Mesh mesh = Mesh::create_2D_box(ui.root.box.size, ui.root.box.pos);
         Mesh mesh = Mesh::create_unit_square();
 
-        Arr<UIBox> ui_boxes;
-        UIBox test_ui_box {{0.0f, 0.0f}, {300.0f, 300.0f}};
+        // Arr<UIBox> ui_boxes;
+        // UIBox test_ui_box {{0.0f, 0.0f}, {300.0f, 300.0f}};
         // ui_boxes.push_back(test_ui_box);
-        ui_boxes.push_back(ui.root.box);
-        ui_boxes.push_back(ui.root.children[0]->box);
+        ui_color_boxes.push_back(ui.root.box);
+        ui.root.children[0]->visibility.set_color(0x000000FF);
+        ui_color_colors.push_back(ui.root.visibility.value.color);
+
+        ui_color_boxes.push_back(ui.root.children[0]->box);
+        ui.root.children[0]->visibility.set_color(0xFF1188FF);
+        ui_color_colors.push_back(ui.root.children[0]->visibility.value.color);
 
 
         glGenVertexArrays(1, &vao);
@@ -116,13 +126,24 @@ struct RendererUI
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0* sizeof(float)));
         glEnableVertexAttribArray(0);
 
-
+        // BOX
         glBindBuffer(GL_ARRAY_BUFFER, vbo_pos_size);
-        glBufferData(GL_ARRAY_BUFFER, ui_boxes.count_byte(), (const void*)ui_boxes.data(), GL_STATIC_DRAW);
+        glBufferData(GL_ARRAY_BUFFER, ui_color_boxes.count_byte(), (const void*)ui_color_boxes.data(), GL_STATIC_DRAW);
 
         glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(0* sizeof(float)));
         glEnableVertexAttribArray(1);
         glVertexAttribDivisor(1, 1);
+
+
+        // COLOR
+        glBindBuffer(GL_ARRAY_BUFFER, vbo_color);
+        glBufferData(GL_ARRAY_BUFFER, ui_color_colors.count_byte(), (const void*)ui_color_colors.data(), GL_STATIC_DRAW);
+
+        glVertexAttribPointer(2, 4,  GL_UNSIGNED_BYTE, GL_TRUE, sizeof(PX32), (void*)(0* sizeof(PX32)));
+        // glVertexAttribPointer(2, 1,  GL_UNSIGNED_INT, GL_TRUE, sizeof(PX32), (void*)(0* sizeof(PX32)));
+        glEnableVertexAttribArray(2);
+        glVertexAttribDivisor(2, 1);
+        
 
         
         // glBindVertexArray(0);

@@ -10,7 +10,9 @@ struct UIContext
 layout(location = 0) in vec3 pos_a;
 layout(location = 1) in vec4 pos_size_i;
 // layout(location = 1) in UIContext context;
-// layout(location = 1) in float aColor;
+layout(location = 2) in vec4 color_a;
+
+out vec4 color_in;
 
 uniform vec2 camera_pos;
 uniform vec2 camera_size;
@@ -81,6 +83,8 @@ void main()
     // pos.x = 0.01;
 
 
+    color_in = color_a;
+
     // vec4 pos = vec4(pos_a, 1.0);
     // gl_Position = view * pos;
     // gl_Position = camera_pos_with_offset;
@@ -88,4 +92,5 @@ void main()
     // gl_Position = camera_mat * vec4(pos_a, 1.0);
     // gl_Position = camera_view_matrix * vec4(pos_a, 1.0);
     gl_Position = vec4(pos, 1.0);
+
 }
