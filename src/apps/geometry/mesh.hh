@@ -1,6 +1,7 @@
 #pragma once
 
 #include "lib/arr.hh"
+#include "math/vecmat.hh"
 
 
 /* Mesh rendering context */

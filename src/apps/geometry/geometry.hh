@@ -13,6 +13,7 @@
 
 #include "ui_renderer.hh"
 #include "cube_renderer.hh"
+#include "string_renderer.hh"
 
 
 
@@ -53,6 +54,11 @@ struct Geometry
 
         renderer_cube.draw(camera, _time_s);
         renderer_ui.draw();
+
+        Arr<StringRendererData> string_render_datas;
+        StringRendererData StringRendererData {"hello", {10, 10}, 10.0f, 0.0f};
+        string_render_datas.push_back(StringRendererData);
+        render_strings(string_render_datas, {800, 600});
 
         render_counter++;
     }

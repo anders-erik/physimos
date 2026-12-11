@@ -1,4 +1,9 @@
 
+add_library(string_renderer string_renderer.cc)
+target_link_libraries(string_renderer
+    lib
+    math
+)
 
 add_library(geometry_camera geo_camera.cc)
 target_link_libraries(geometry_camera
@@ -16,4 +21,5 @@ target_link_libraries(main_geometry
     ui4
 
     geometry_camera
+    string_renderer
 )

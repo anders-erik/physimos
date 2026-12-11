@@ -16,8 +16,7 @@ flat out uint color_in;
 
 uniform vec2 camera_pos;
 uniform vec2 camera_size;
-
-uniform mat4 camera_mat;
+uniform mat4 camera_mat; // NOT CURRRENTLY BEING USED
 
 uniform UIContext contexts[100];
 

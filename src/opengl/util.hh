@@ -7,7 +7,7 @@
 namespace OpenGL
 {
 
-void print_opengl_error(Str file_and_line_info)
+inline void print_opengl_error(Str file_and_line_info)
 {
     GLenum error_enum = glGetError();
     if(error_enum == GL_NO_ERROR)
@@ -38,7 +38,7 @@ void print_opengl_error(Str file_and_line_info)
     Print::buf(" ) \n");
 }
 
-void print_opengl_error()
+inline void print_opengl_error()
 {
     GLenum error_enum = glGetError();
     if(error_enum == GL_NO_ERROR)
@@ -66,7 +66,7 @@ void print_opengl_error()
 }
 
 
-void set_viewport_size(GLsizei width, GLsizei height)
+inline void set_viewport_size(GLsizei width, GLsizei height)
 {
     glViewport(0, 0, width, height);
 }

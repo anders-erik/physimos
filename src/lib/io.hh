@@ -4,6 +4,8 @@
 #include <unistd.h>
 #include <sys/stat.h>
 
+#include "lib/arr.hh"
+#include "lib/defs.hh"
 #include "lib/print.hh"
 #include "lib/str.hh"
 
