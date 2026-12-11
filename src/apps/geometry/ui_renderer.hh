@@ -101,18 +101,21 @@ struct RendererUI
         // UIBox test_ui_box {{0.0f, 0.0f}, {300.0f, 300.0f}};
         // ui_boxes.push_back(test_ui_box);
         ui_color_boxes.push_back(ui.root.box);
-        ui.root.children[0]->visibility.set_color(0x000000FF);
+        // ui.root.visibility.set_color(0xFFFFFFFF);
+        ui.root.visibility.set_color(0x00000000);
         ui_color_colors.push_back(ui.root.visibility.value.color);
 
         ui_color_boxes.push_back(ui.root.children[0]->box);
-        ui.root.children[0]->visibility.set_color(0xFF1188FF);
+        ui.root.children[0]->visibility.set_color(0xFF228800);
         ui_color_colors.push_back(ui.root.children[0]->visibility.value.color);
 
 
         glGenVertexArrays(1, &vao);
         glGenBuffers(1, &vbo);
         glGenBuffers(1, &vbo_pos_size);
+        glGenBuffers(1, &vbo_color);
         glGenBuffers(1, &ebo);
+        
 
         glBindVertexArray(vao);
 
@@ -137,11 +140,15 @@ struct RendererUI
 
         // COLOR
         glBindBuffer(GL_ARRAY_BUFFER, vbo_color);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
         glBufferData(GL_ARRAY_BUFFER, ui_color_colors.count_byte(), (const void*)ui_color_colors.data(), GL_STATIC_DRAW);
-
-        glVertexAttribPointer(2, 4,  GL_UNSIGNED_BYTE, GL_TRUE, sizeof(PX32), (void*)(0* sizeof(PX32)));
-        // glVertexAttribPointer(2, 1,  GL_UNSIGNED_INT, GL_TRUE, sizeof(PX32), (void*)(0* sizeof(PX32)));
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
+        // glVertexAttribPointer(2, 4,  GL_UNSIGNED_BYTE, GL_TRUE, sizeof(PX32), (void*)(0* sizeof(PX32)));
+        // glVertexAttribPointer(2, 1,  GL_UNSIGNED_INT, GL_FALSE, sizeof(PX32), (void*)0);
+        glVertexAttribIPointer(2, 1,  GL_UNSIGNED_INT, sizeof(PX32), (void*)0); // NECESSARY BECAUSE TARGET DATA TYPE IS INTEGRAL TYPE!
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
         glEnableVertexAttribArray(2);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
         glVertexAttribDivisor(2, 1);
         
 

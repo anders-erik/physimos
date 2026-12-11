@@ -61,7 +61,9 @@
 #define GL_VERTEX_SHADER 0x8B31
 #define GL_FRAGMENT_SHADER 0x8B30
 #define GL_COMPILE_STATUS 0x8B81
+#define GL_LINK_STATUS 0x8B82
 #define GL_INFO_LOG_LENGTH 0x8B84
+
 
 #define GL_ARRAY_BUFFER                 0x8892      ///     Vertex attributes
 #define GL_ATOMIC_COUNTER_BUFFER        0x90ED      /// 	Atomic counter storage
@@ -169,6 +171,10 @@ GL_LINKSCOPE glDeleteVertexArrays_T glDeleteVertexArrays; /// @brief Deletes n v
 typedef void (*glVertexAttribPointer_T)(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, const void * pointer);
 GL_LINKSCOPE glVertexAttribPointer_T glVertexAttribPointer; /// @brief Specifies the location and data format of the array of generic vertex attributes at index index to use when rendering. size specifies the number of components per attribute and must be 1, 2, 3, 4, or GL_BGRA. type specifies the data type of each component, and stride specifies the byte stride from one attribute to the next, allowing vertices and attributes to be packed into a single array or stored in separate arrays. @param index [GLuint] Specifies the index of the generic vertex attribute to be modified. @param size [GLint] Specifies the number of components per generic vertex attribute. Must be 1, 2, 3, 4. Additionally, the symbolic constant GL_BGRA is accepted by glVertexAttribPointer. The initial value is 4. @param type [GLenum] Specifies the data type of each component in the array. The symbolic constants GL_BYTE, GL_INT, and GL_UNSIGNED_INT, etc. @param normalized [GLboolean] For glVertexAttribPointer, specifies whether fixed-point data values should be normalized (GL_TRUE) or converted directly as fixed-point values (GL_FALSE) when they are accessed. @param stride [GLsizei] Specifies the byte offset between consecutive generic vertex attributes. If stride is 0, the generic vertex attributes are understood to be tightly packed in the array. The initial value is 0. @param pointer [const void *] Specifies the offset of the first component of the first generic vertex attribute in the array in the data store of the buffer currently bound to the GL_ARRAY_BUFFER target. The initial value is 0. @return void  @see https://registry.khronos.org/OpenGL-Refpages/gl4/html/glVertexAttribPointer.xhtml
 
+typedef void (*glVertexAttribIPointer_T)(GLuint index, GLint size, GLenum type, GLsizei stride, const void * pointer);
+GL_LINKSCOPE glVertexAttribIPointer_T glVertexAttribIPointer;
+
+
 typedef void (*glEnableVertexAttribArray_T)(GLuint index);
 GL_LINKSCOPE glEnableVertexAttribArray_T glEnableVertexAttribArray; /// @brief Enables the generic vertex attribute array specified by index and uses currently bound vertex array object for the operation. @param index [GLuint] Specifies the index of the generic vertex attribute to be enabled or disabled. @return void @see https://registry.khronos.org/OpenGL-Refpages/gl4/html/glEnableVertexAttribArray.xhtml
 
@@ -194,14 +200,21 @@ GL_LINKSCOPE glGetShaderiv_T glGetShaderiv;
 typedef void (*glGetShaderInfoLog_T)(GLuint shader, GLsizei maxLength, GLsizei *length, GLchar *infoLog);
 GL_LINKSCOPE glGetShaderInfoLog_T glGetShaderInfoLog;
 
+typedef void (*glDeleteShader_T)(GLuint shader);
+GL_LINKSCOPE glDeleteShader_T glDeleteShader;
+
 typedef void (*glAttachShader_T)(GLuint program, GLuint shader);
 GL_LINKSCOPE glAttachShader_T glAttachShader;
 
 typedef void (*glLinkProgram_T)(GLuint program);
 GL_LINKSCOPE glLinkProgram_T glLinkProgram;
 
-typedef void (*glDeleteShader_T)(GLuint shader);
-GL_LINKSCOPE glDeleteShader_T glDeleteShader;
+typedef void (*glGetProgramiv_T)(GLuint program, GLenum pname, GLint *params);
+GL_LINKSCOPE glGetProgramiv_T glGetProgramiv;
+
+typedef void (*glGetProgramInfoLog_T)(GLuint program, GLsizei maxLength, GLsizei *length, GLchar *infoLog);
+GL_LINKSCOPE glGetProgramInfoLog_T glGetProgramInfoLog;
+
 
 typedef void (*glViewport_T)(GLint x, GLint y, GLsizei width, GLsizei height);
 GL_LINKSCOPE glViewport_T glViewport;

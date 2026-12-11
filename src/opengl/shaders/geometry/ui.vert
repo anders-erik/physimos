@@ -10,9 +10,9 @@ struct UIContext
 layout(location = 0) in vec3 pos_a;
 layout(location = 1) in vec4 pos_size_i;
 // layout(location = 1) in UIContext context;
-layout(location = 2) in vec4 color_a;
+layout(location = 2) in uint color_a;
 
-out vec4 color_in;
+flat out uint color_in;
 
 uniform vec2 camera_pos;
 uniform vec2 camera_size;

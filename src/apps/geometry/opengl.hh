@@ -125,6 +125,7 @@ struct FragmentShader
 struct Program
 {
     GLuint id = 0;
+    Str program_name;
     VertexShader vertex_shader;
     FragmentShader fragment_shader;
 
@@ -142,8 +143,30 @@ struct Program
         return *this;
     }
 
-    Program& init(Str program_name)
+    void check_linking_status()
     {
+        GLint success;
+        glGetProgramiv(id, GL_LINK_STATUS, &success);
+
+        if (!success)
+        {
+            char log[4096];
+            glGetProgramInfoLog(id, sizeof(log), nullptr, log);
+
+            fprintf(stderr, "Shader linking failed:\n%s\n", log);
+        }
+        else
+        {
+            // glUseProgram(id);
+            Print::buf("Shader program successfully linked. (");
+            Print::buf(program_name);
+            Print::buf(")\n");
+        }
+    }
+
+    Program& init(Str _program_name)
+    {
+        program_name = _program_name;
         id = glCreateProgram();
 
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
@@ -165,6 +188,7 @@ struct Program
         glAttachShader(id, fragment_shader.id);
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
         glLinkProgram(id);
+        check_linking_status();
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
         glUseProgram(id);
         OpenGL::print_opengl_error(FILE_LINE_NUMBER);
