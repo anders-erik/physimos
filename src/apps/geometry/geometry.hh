@@ -46,7 +46,7 @@ struct Geometry
         renderer_cube.set_mesh(mesh);
     }
 
-    void draw(float _time_s)
+    void draw(float _time_s, i2 viewport_size)
     {
         // glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glBlendFunc(GL_DST_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -58,7 +58,7 @@ struct Geometry
         Arr<StringRendererData> string_render_datas;
         StringRendererData StringRendererData {"Hello there!", {10, 10}, 0.0f};
         string_render_datas.push_back(StringRendererData);
-        render_strings(string_render_datas, {800, 600});
+        render_strings(string_render_datas, viewport_size);
 
         render_counter++;
     }

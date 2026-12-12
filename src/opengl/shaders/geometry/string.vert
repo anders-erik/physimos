@@ -4,6 +4,7 @@
 
 layout(location = 0) in vec3 pos_a;
 layout(location = 1) in vec4 pos_size_i;
+layout(location = 2) in int character;
 // layout(location = 2) in uint color_a;
 
 // flat out uint color_in;
@@ -14,13 +15,14 @@ uniform vec2 camera_size;
 out float vert_id;
 out float instance_id;
 out vec2 tex_uv;
+// out float ascii_offset;
 
 
 const vec2 tex_uvs[4] = vec2[4](
     vec2(0.0, 0.0),
     vec2(1.0, 0.0),
-    vec2(1.0, 1.0),
-    vec2(0.0, 1.0)
+    vec2(1.0, 0.01),
+    vec2(0.0, 0.01)
 );
 
 vec3 position_transform(vec3 vert_pos, vec2 cam_pos, vec2 cam_size)
@@ -32,16 +34,27 @@ vec3 position_transform(vec3 vert_pos, vec2 cam_pos, vec2 cam_size)
     return pos;
 }
 
+float char_width = 12.0;
 
 void main()
 {
     vert_id = float(gl_VertexID);
     instance_id = float(gl_InstanceID);
+    // ascii_offset = float(gl_InstanceID);
+    // float character_float = float(character);
+    float ascii_offset = (float(character) - 30.0) / 100.0;
+    // float y_max = y_min + 0.01;
+    // tex_uv = vec2(tex_uv_x, y_max);
 
-    tex_uv = tex_uvs[gl_VertexID];
+    // char_offset_y
+    float tex_uv_x = tex_uvs[gl_VertexID].x;
+    float tex_uv_y = tex_uvs[gl_VertexID].y;
+    // tex_uv = vec2(tex_uv_x, tex_uv_y);
+    tex_uv = vec2(tex_uv_x, tex_uv_y + ascii_offset);
+    // tex_uv = tex_uvs[gl_VertexID];
 
     float char_index = float(gl_InstanceID);
-    float char_shift = char_index*13.0;
+    float char_shift = char_index * char_width;
     // float char_shift = 100.0;
     
     

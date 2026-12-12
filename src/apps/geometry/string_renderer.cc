@@ -21,6 +21,8 @@ struct ProgramString : public OpenGL::Program
 
         camera_pos.location = glGetUniformLocation(id, camera_pos.name);
         camera_size.location = glGetUniformLocation(id, camera_size.name);
+
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
     }
 
     void set_camera_pos(f2 _camera_pos)
@@ -44,6 +46,8 @@ GLuint vao = 0;
 GLuint vbo = 0;
 GLuint ebo = 0;
 GLuint vbo_pos_size = 0;
+GLuint vbo_string = 0;
+const uint STRING_SIZE_VRAM = 100;
 unsigned int texture_id = 0;
 Mesh mesh;
 
@@ -55,8 +59,8 @@ static void init()
 {
     program_string.use();
 
-    // Bitmap& font_1 = Font1::get_12x2300_RGBA();
-    Bitmap font_1 = Font1::get_char_12x23_RGBA('a');
+    Bitmap& font_1 = Font1::get_12x2300_RGBA();
+    // Bitmap font_1 = Font1::get_char_12x23_RGBA('a');
     Bitmap font_1_green = font_1;
     // font_1_green.set_format(PX32F::RGBA);
     // font_1.flip_endianness();
@@ -100,6 +104,17 @@ static void init()
     // glActiveTexture(GL_TEXTURE0);
     // glBindTexture(GL_TEXTURE_2D, texture_id);
 
+    struct VertTex
+    {
+        f3 verts;
+        f2 uv;
+    };
+    Arr<VertTex> mesh_verts;
+    mesh_verts.push_back({{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f}});
+    mesh_verts.push_back({{1.0f, 0.0f, 0.0f}, {1.0f, 0.0f}});
+    mesh_verts.push_back({{1.0f, 1.0f, 0.0f}, {1.0f, 1.0f}});
+    mesh_verts.push_back({{0.0f, 1.0f, 0.0f}, {0.0f, 1.0f}});
+    // const mesh_verts float[4]
     mesh = Mesh::create_unit_square();
 
     glGenVertexArrays(1, &vao);
@@ -119,10 +134,13 @@ static void init()
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0* sizeof(float)));
     glEnableVertexAttribArray(0);
 
+    
+    
+
     // BOX
     UIBox ui_box = {{0.0f, 0.0f}, {12.0f, 23.0f}};
     Arr<UIBox> ui_boxes;
-    ui_boxes.set(ui_box, 100);
+    ui_boxes.set(ui_box, STRING_SIZE_VRAM);
     glBindBuffer(GL_ARRAY_BUFFER, vbo_pos_size);
     glBufferData(GL_ARRAY_BUFFER, ui_boxes.count_byte(), (const void*)ui_boxes.data(), GL_STATIC_DRAW);
 
@@ -130,6 +148,17 @@ static void init()
     glEnableVertexAttribArray(1);
     glVertexAttribDivisor(1, 1);
 
+    
+    // STRING
+    Str str = "stringsss";
+    str.allocate(10);   
+    glGenBuffers(1, &vbo_string);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo_string);
+    glBufferData(GL_ARRAY_BUFFER, STRING_SIZE_VRAM, (const void*)str.data(), GL_STATIC_DRAW);
+    
+    glVertexAttribIPointer(2, 1, GL_BYTE, sizeof(char), (void*)0);
+    glEnableVertexAttribArray(2);
+    glVertexAttribDivisor(2, 1);
 
     // glBindVertexArray(0);
 }
@@ -145,20 +174,34 @@ void render_strings(Arr<StringRendererData>& string_render_datas, f2 viewport_si
         init();
         initialized = true;
     }
+
+    // program_string.set_camera_size(viewport_size);
     
-    Bitmap a_bmp = Font1::get_char_12x23_RGBA('a');
+    // Bitmap a_bmp = Font1::get_char_12x23_RGBA('a');
     // a_bmp.flip_endianness();
     // Bitmap a_bmp = Font1::get_char('a');
     // a_bmp.set_format(PX32F::ARGB);
     // a_bmp.set_format(PX32F::RGBA);
 
-    BMPIO::SExport_PX32RGBA("tmp/aaa.bmp", a_bmp);
+    // BMPIO::SExport_PX32RGBA("tmp/aaa.bmp", a_bmp);
 
 
     program_string.use();
     
     program_string.set_camera_pos({0, 0});
     program_string.set_camera_size(viewport_size);
+
+    glBindVertexArray(vao);
+
+    Str string = string_render_datas[0].str;
+    // Str str = "string";
+    // str.allocate(10);
+    // glGenBuffers(1, &vbo_string);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo_string);
+    glBufferData(GL_ARRAY_BUFFER, string.size(), (const void*)string.data(), GL_STATIC_DRAW);
+    glVertexAttribIPointer(2, 1, GL_BYTE, sizeof(char), (void*)0);
+    glEnableVertexAttribArray(2);
+    glVertexAttribDivisor(2, 1);
 
     // UIBox ui_box = {{10.0f, 10.0f}, {font_width * string_render_datas[0].str.size(), font_height}};
     // glBindBuffer(GL_ARRAY_BUFFER, vbo_pos_size);
@@ -172,7 +215,7 @@ void render_strings(Arr<StringRendererData>& string_render_datas, f2 viewport_si
     // OpenGL::print_opengl_error(FILE_LINE_NUMBER);
 
     // glDrawElements( GL_TRIANGLES, buffer.element_count, GL_UNSIGNED_INT, (const void *)0);
-    glDrawElementsInstanced( GL_TRIANGLES, 6, GL_UNSIGNED_INT, (const void *)0, 10);
+    glDrawElementsInstanced( GL_TRIANGLES, 6, GL_UNSIGNED_INT, (const void *)0, string.size());
     // Print::ln(Str::UI(buffer.element_count));
 
     OpenGL::print_opengl_error(FILE_LINE_NUMBER);

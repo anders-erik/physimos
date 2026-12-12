@@ -74,7 +74,7 @@ int main()
 
         
         geometry.init(wayland.get_size().x, wayland.get_size().y);
-        geometry.draw(clock.get_start_epoch_s());
+        geometry.draw(clock.get_start_epoch_s(), wayland.get_size());
         // cube.init();
         // cube.draw();
     }
@@ -219,7 +219,7 @@ int main()
         else if(wayland.surfaces.render_type == WaylandRenderingType::OpenGL)
         {
             geometry.renderer_cube.program_cube.set_time_s(current_time_s);
-            geometry.draw(clock.get_start_epoch_s());
+            geometry.draw(clock.get_start_epoch_s(), wayland.get_size());
             wayland.surfaces.opengl.egl.swap_buffers();
         }
 

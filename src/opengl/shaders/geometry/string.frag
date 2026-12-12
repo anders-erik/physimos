@@ -11,11 +11,16 @@ out vec4 FragColor;
 
 in float vert_id;
 in float instance_id;
+// in float ascii_offset;
 
 in vec2 tex_uv;
 
 void main()
 {
+
+    // float char_height = 23.0;
+    // float char_offset_y = ascii_offset * 0.01;
+
     float VERT_COLOR_ID = vert_id / 10.0;
 
     // float y_min = 0.60;

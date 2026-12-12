@@ -201,6 +201,7 @@ struct Program
     void use()
     {
         glUseProgram(id);
+        OpenGL::print_opengl_error(FILE_LINE_NUMBER);
     }
 
     void destroy()
