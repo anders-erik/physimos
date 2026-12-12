@@ -56,7 +56,21 @@
 #define GL_UNSIGNED_INT 0x1405
 #define GL_FLOAT 0x1406
 
- 
+#define GL_RGBA 0x1908
+
+#define GL_TEXTURE0 0x84C0
+
+#define GL_TEXTURE_1D 0x0DE0
+#define GL_TEXTURE_2D 0x0DE1
+
+#define GL_TEXTURE_WRAP_S 0x2802
+#define GL_TEXTURE_WRAP_T 0x2803
+#define GL_REPEAT 0x2901
+#define GL_CLAMP_TO_EDGE 0x812F
+#define GL_NEAREST 0x2600
+#define GL_LINEAR 0x2601
+#define GL_TEXTURE_MAG_FILTER 0x2800
+#define GL_TEXTURE_MIN_FILTER 0x2801
 
 #define GL_VERTEX_SHADER 0x8B31
 #define GL_FRAGMENT_SHADER 0x8B30
@@ -268,6 +282,23 @@ typedef void (*glEnable_T)(GLenum cap);
 GL_LINKSCOPE glEnable_T glEnable;
 
 
+typedef void (*glGenTextures_T)(GLsizei n, GLuint * textures);
+GL_LINKSCOPE glGenTextures_T glGenTextures;
+
+typedef void (*glBindTexture_T)(GLenum target, GLuint texture);
+GL_LINKSCOPE glBindTexture_T glBindTexture;
+
+typedef void (*glTexParameteri_T)(GLenum target, GLenum pname, GLint param);
+GL_LINKSCOPE glTexParameteri_T glTexParameteri;
+
+typedef void (*glTexImage2D_T)(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void * data);
+GL_LINKSCOPE glTexImage2D_T glTexImage2D;
+
+typedef void (*glGenerateMipmap_T)(GLenum target);
+GL_LINKSCOPE glGenerateMipmap_T glGenerateMipmap;
+
+typedef void (*glActiveTexture_T)(GLenum texture);
+GL_LINKSCOPE glActiveTexture_T glActiveTexture;
 
 
 

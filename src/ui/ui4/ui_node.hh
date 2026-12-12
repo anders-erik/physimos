@@ -7,9 +7,10 @@
 #include "lib/arr.hh"
 #include "lib/defs.hh"
 
+#include "phont/font1.hh"
+
 #include "ui_box.hh"
 #include "ui_event.hh"
-#include "ui_font_bitmap.hh"
 #include "ui_components.hh"
 #include "ui_defs.hh"
 
@@ -253,7 +254,7 @@ struct UINode
         for(uint i = 0; i < str.size(); i++)
         {
             // Bitmap bmp_letter = get_char_bitmap(str[i]).scale(size_factor);
-            Bitmap bmp_letter = get_char_bitmap_12x23(str[i]);
+            Bitmap bmp_letter = Font1::get_char_12x23(str[i]);
             str_bitmap.paste2(bmp_letter, {(double)i*char_width, 0.0});
 
             // Paste tests

@@ -272,6 +272,12 @@ public:
         format = _new_format;
     }
 
+    void flip_endianness()
+    {
+        for(uint i = 0; i < count_pixels(); i++)
+            data[i] = PX::flip_endinanness(data[i]);
+    }
+
     uint stride_byte()
     {
         return width * 4;

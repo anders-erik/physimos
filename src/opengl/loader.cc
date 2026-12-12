@@ -110,7 +110,12 @@ void load_opengl(getProcAddress_T getProcAddress)
     glUniform2f = (glUniform2f_T)getProcAddress("glUniform2f");
     glUniformMatrix4fv = (glUniformMatrix4fv_T)getProcAddress("glUniformMatrix4fv");
     
-    
+    glGenTextures = (glGenTextures_T)getProcAddress("glGenTextures");
+    glBindTexture = (glBindTexture_T)getProcAddress("glBindTexture");
+    glTexParameteri = (glTexParameteri_T)getProcAddress("glTexParameteri");
+    glTexImage2D = (glTexImage2D_T)getProcAddress("glTexImage2D");
+    glGenerateMipmap = (glGenerateMipmap_T)getProcAddress("glGenerateMipmap");
+    glActiveTexture = (glActiveTexture_T)getProcAddress("glActiveTexture");
 
     glGetError  = (glGetError_T)getProcAddress("glGetError");
 

@@ -43,6 +43,23 @@ struct PX
         return (___A | RGB_);
     }
 
+    static inline PX32 flip_endinanness(PX32 _px)
+    {
+        PX32 original = _px;
+        PX32 O1 = PX::R(original);
+        PX32 O2 = PX::G(original);
+        PX32 O3 = PX::B(original);
+        PX32 O4 = PX::A(original);
+        PX32 flipped = _px;
+        PX32 F1 = ((O4 << 24) & 0xFF000000);
+        PX32 F2 = ((O3 << 16) & 0x00FF0000);
+        PX32 F3 = ((O2 << 8) & 0x0000FF00);
+        PX32 F4 = ((O1 << 0) & 0x000000FF);
+        flipped = F1 | F2 | F3 | F4;
+
+        return flipped;
+    }
+
     static inline uint8_t R(PX32 _px) { return (uint8_t)(_px >> 24); }
     static inline uint8_t G(PX32 _px) { return (uint8_t)(_px >> 16); }
     static inline uint8_t B(PX32 _px) { return (uint8_t)(_px >> 8 ); }

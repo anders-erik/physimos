@@ -1,4 +1,16 @@
 
+
+add_library(font1
+    font1.cc
+)
+
+target_link_libraries(font1
+    lib
+    bmp2
+    math
+)
+
+
 set(PHONT 
     phont.cc
 )

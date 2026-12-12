@@ -2,12 +2,17 @@
 
 #include "math/vecmat.hh"
 
+
+struct CharRenderingData
+{
+
+};
+
 struct StringRendererData
 {
-    Str str;
-    f2 pos;
-    float font_height;
-    float z_value; // z |= [0.0, 1.0]
+    Str str = "default_string";
+    f2 pos = {100.0f, 100.0f};
+    float z_value = 0.0f; // z |= [0.0, 1.0]
 };
 
 

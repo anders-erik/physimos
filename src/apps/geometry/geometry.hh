@@ -56,7 +56,7 @@ struct Geometry
         renderer_ui.draw();
 
         Arr<StringRendererData> string_render_datas;
-        StringRendererData StringRendererData {"hello", {10, 10}, 10.0f, 0.0f};
+        StringRendererData StringRendererData {"Hello there!", {10, 10}, 0.0f};
         string_render_datas.push_back(StringRendererData);
         render_strings(string_render_datas, {800, 600});
 
