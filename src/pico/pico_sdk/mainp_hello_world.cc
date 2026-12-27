@@ -8,8 +8,8 @@
 
 
 #define REPORT_ID_KEYBOARD 1
-#define READ_PIN 4
-#define WRITE_PIN 3
+#define READ_PIN 16
+#define WRITE_PIN 15
 #define F13_KEYCODE 0x68
 
 void send_hid_keypress(uint8_t keycode)
@@ -28,6 +28,8 @@ int main()
 {
     gpio_init(READ_PIN);
     gpio_set_dir(READ_PIN, GPIO_IN);
+    // gpio_pull_down(READ_PIN);
+
     gpio_init(WRITE_PIN);
     gpio_set_dir(WRITE_PIN, GPIO_OUT);
     // gpio_init(15);
@@ -50,19 +52,24 @@ int main()
     {
         tud_task();
 
-        sleep_us(100);
+        sleep_ms(10);
 
         read_value = gpio_get(READ_PIN);
         gpio_put(WRITE_PIN, read_value);
+
+        // sleep_ms(500);
+
+        // read_value = gpio_get(READ_PIN);
+        // gpio_put(WRITE_PIN, read_value);
         
         // Detect rising edge (button press)
-        if (read_value && !previous_state)
-        {
-            printf("READ_PIN rising edge detected\n");
-            send_hid_keypress(F13_KEYCODE);
-        }
+        // if (read_value && !previous_state)
+        // {
+        //     printf("READ_PIN rising edge detected\n");
+        //     send_hid_keypress(F13_KEYCODE);
+        // }
         
-        previous_state = read_value;
+        // previous_state = read_value;
         // gpio_put(WRITE_PIN, true);
 
         // report_usb();

@@ -39,6 +39,7 @@ struct Geometry
 
         UINode* new_node = ui.new_node(&ui.root);
         new_node->box = {{100, 100}, {20, 20}};
+        new_node->set_label("label!");
 
         renderer_ui.init(ui);
 
@@ -56,10 +57,28 @@ struct Geometry
         renderer_ui.draw();
 
         Arr<StringRendererData> string_render_datas;
-        StringRendererData StringRendererData {"Hello there!", {10, 10}, 0.0f};
-        string_render_datas.push_back(StringRendererData);
-        render_strings(string_render_datas, viewport_size);
 
+        auto uinode_to_renderdata = [](UINode* node) -> StringRendererData
+        {
+            return {
+                node->data_manager.get_label().str, 
+                node->box.pos, 
+                0.0f
+            };
+        };
+
+        StringRendererData string_renderer_data = uinode_to_renderdata(ui.root.children[0]);
+
+        // uinode_to_renderdata(ui.root)
+        // StringRendererData StringRendererData {"Hello there!", {10, 10}, 0.0f};
+        // StringRendererData StringRendererData {
+        //     ui.root.children[0]->data_manager.get_label().str, 
+        //     ui.root.children[0]->box.pos, 
+        //     0.0f
+        // };
+        string_render_datas.push_back(string_renderer_data);
+
+        render_strings(string_render_datas, viewport_size);
         render_counter++;
     }
 

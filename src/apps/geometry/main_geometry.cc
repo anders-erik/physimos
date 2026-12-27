@@ -26,6 +26,7 @@ int main()
 
     Clock clock;
     PerformanceClock performance_clock;
+    int render_count = 0;
 
     Wayland wayland;
     wayland.init({  .width = 800, 
@@ -226,6 +227,9 @@ int main()
         // usleep(10000);
         usleep(1000);
 
+        render_count++;
+        Print::buf("render_count = ");
+        Print::ln(Str::SI(render_count));
         // prev_time = clock.get_unix_epoch_ms();
         // clock.print_current_m_sec();
         // performance_clock.fps_step(true);

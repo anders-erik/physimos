@@ -32,9 +32,10 @@
             "label": "script:::pico",
             "detail": "Build and upload pico library when in 'USB Mass Storage Mode' (enabled by plugging in device and holding down BOOTSEL-button)",
             "type": "process",
-            "command": "./src/pico/script.sh",
+            // "command": "./src/pico/script.sh",
+            "command": "python3",
             // "args": ["<", "${workspaceFolder}/resources/audio/sine.wav"],
-            "args": ["${config:arg1}", "${config:arg2}", "${config:arg3}"],
+            "args": ["./src/pico/build.py", "${config:arg1}", "${config:arg2}", "${config:arg3}"],
             "options": 
             {
                 // "cwd": "${workspaceFolder}/src/pico/pico_sdk",

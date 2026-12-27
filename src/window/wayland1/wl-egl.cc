@@ -86,10 +86,14 @@ void WL_EGL::check_egl_error(EGLint error_code)
 
 void WL_EGL::swap_buffers()
 {
+    Print::ln("A"); // pre swap log
     // eglSwapBuffers(display, surface);
+
+    // COMMON PROBELM IS THAT THE EGLSWAPBUFFERS DOES NOT RETURN!
     if (eglSwapBuffers(display, surface) == EGL_FALSE) {
         EGLint err = eglGetError();
         fprintf(stderr, "eglSwapBuffers failed: 0x%x\n", err);
         // return false;
     }
+    Print::ln("B"); // post swap log
 }
