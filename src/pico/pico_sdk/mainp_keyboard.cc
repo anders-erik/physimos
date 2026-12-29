@@ -9,15 +9,70 @@
 
 
 // GPIO
-#define F13_PIN 16
+#define F13_PIN 1
+#define F14_PIN 2
+#define F15_PIN 3
+#define F16_PIN 4
 // #define READ_PIN 16
 #define LED_PIN 15
 
 // TinyUSB
 #define REPORT_ID_KEYBOARD 1
+#define CTRL_KEYCODE 0x01
 #define F13_KEYCODE 0x68
 #define F14_KEYCODE 0x69
+#define F15_KEYCODE 0x6a
+#define F16_KEYCODE 0x6b
 #define A_KEYCODE 0x04
+
+struct FKey
+{
+    unsigned int pin;
+    uint8_t keycode;
+    const char* name;
+
+    bool stable_state = false;
+    bool candidate_state = false;
+    uint8_t candidate_samples = 0;
+
+    FKey(unsigned int _pin, uint8_t _keycode, const char* _name)
+        : pin(_pin), keycode(_keycode), name(_name)
+    {
+    }
+
+    void init()
+    {
+        gpio_init(pin);
+        gpio_set_dir(pin, GPIO_IN);
+    }
+
+    bool update()
+    {
+        bool read = gpio_get(pin);
+
+        // Require the raw value to remain unchanged for two 10 ms samples.
+        if (read == candidate_state)
+        {
+            if (candidate_samples < 2)
+            {
+                ++candidate_samples;
+            }
+        }
+        else
+        {
+            candidate_state = read;
+            candidate_samples = 1;
+        }
+
+        if (candidate_samples >= 2 && candidate_state != stable_state)
+        {
+            stable_state = candidate_state;
+            return stable_state;
+        }
+
+        return false;
+    }
+};
 
 volatile bool hid_report_complete = false;
 
@@ -29,7 +84,19 @@ void tud_hid_report_complete_cb(uint8_t instance, uint8_t const* report, uint16_
     hid_report_complete = true;
 }
 
-bool send_hid_keypress(uint8_t keycode)
+// bool send_hid_keypress(uint8_t keycode)
+// {
+//     if (!tud_mounted() || !tud_hid_ready())
+//     {
+//         return false;
+//     }
+
+//     uint8_t keycodes[6] = {keycode, 0, 0, 0, 0, 0};
+//     // uint8_t keycodes[6] = {CTRL_KEYCODE, keycode, 0, 0, 0, 0};
+//     return tud_hid_keyboard_report(0, 0x00, keycodes);
+// }
+
+bool send_hid_keypress(uint8_t modifier, uint8_t keycode)
 {
     if (!tud_mounted() || !tud_hid_ready())
     {
@@ -37,7 +104,7 @@ bool send_hid_keypress(uint8_t keycode)
     }
 
     uint8_t keycodes[6] = {keycode, 0, 0, 0, 0, 0};
-    return tud_hid_keyboard_report(0, 0x00, keycodes);
+    return tud_hid_keyboard_report(0, modifier, keycodes);
 }
 
 bool send_hid_release()
@@ -53,67 +120,41 @@ bool send_hid_release()
 
 int main()
 {
-    gpio_init(F13_PIN);
-    gpio_set_dir(F13_PIN, GPIO_IN);
+    FKey fkeys[] = {
+        FKey(F13_PIN, F13_KEYCODE, "F13"),
+        FKey(F14_PIN, F14_KEYCODE, "F14"),
+        FKey(F15_PIN, F15_KEYCODE, "F15"),
+        FKey(F16_PIN, F16_KEYCODE, "F16")
+    };
 
-    // gpio_init(READ_PIN);
-    // gpio_set_dir(READ_PIN, GPIO_IN);
-    // gpio_pull_down(READ_PIN);
+    for (size_t i = 0; i < sizeof(fkeys) / sizeof(fkeys[0]); ++i)
+    {
+        fkeys[i].init();
+    }
 
     gpio_init(LED_PIN);
     gpio_set_dir(LED_PIN, GPIO_OUT);
-    // gpio_init(15);
-    // gpio_set_dir(15, GPIO_OUT);
-
-    // gpio_put(15, true);
 
     tusb_init();
     stdio_init_all();
 
-
-    // sleep_us(1);
-
-    bool read_value = false;
-    bool stable_state = false;
-    bool candidate_state = false;
     bool press_pending = false;
-    uint8_t candidate_samples = 0;
 
     sleep_us(1);
 
     while (true)
     {
+        gpio_put(LED_PIN, true); // power on led
+
         tud_task();
 
-        read_value = gpio_get(F13_PIN);
-        gpio_put(LED_PIN, read_value);
-
-        // Require the raw value to remain unchanged for two 10 ms samples.
-        if (read_value == candidate_state)
+        for (size_t i = 0; i < sizeof(fkeys) / sizeof(fkeys[0]); ++i)
         {
-            if (candidate_samples < 2)
+            if (fkeys[i].update() && !press_pending)
             {
-                ++candidate_samples;
-            }
-        }
-        else
-        {
-            candidate_state = read_value;
-            candidate_samples = 1;
-        }
-
-        if (candidate_samples >= 2 && candidate_state != stable_state)
-        {
-            stable_state = candidate_state;
-
-            // Send A only after READ_PIN is stably true.
-            if (stable_state && !press_pending)
-            {
-                printf("READ_PIN rising edge detected\n");
+                printf("%s rising edge detected\n", fkeys[i].name);
                 hid_report_complete = false;
-                // press_pending = send_hid_keypress(A_KEYCODE);
-                press_pending = send_hid_keypress(F13_KEYCODE);
-                // press_pending = send_hid_keypress(F14_KEYCODE);
+                press_pending = send_hid_keypress(CTRL_KEYCODE, fkeys[i].keycode);
             }
         }
 
